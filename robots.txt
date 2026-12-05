@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://melboxweb.github.io/sitemap.xml

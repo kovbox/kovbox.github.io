@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melbox: herramientas gratis para tus archivos</title>
+<meta name="description" content="Melbox: herramientas gratis para imágenes, PDF, audio, video y subtítulos, creador de miniaturas y transcripción. Tus archivos se procesan en tu navegador.">
+<link rel="canonical" href="https://melboxweb.github.io/">
+<meta property="og:title" content="Melbox"><meta property="og:site_name" content="Melbox">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Melbox","alternateName":"Taller Local","url":"https://melboxweb.github.io/"}</script><meta property="og:type" content="website">
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#22201b;--mute:#6b665b;--line:#ddd6c8;--acc:#b4481f;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#191714;--card:#23201c;--ink:#ece7dc;--mute:#a59e90;--line:#3a352d;--acc:#e8825a;--on:#1c120c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+h1{font:700 2.2rem/1.15 Georgia,serif;margin:0 0 6px}
+h2{font:700 1.3rem Georgia,serif;margin:0 0 4px}
+p{margin:0 0 14px;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px}
+button[aria-selected=true],button.go{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button:disabled{opacity:.5;cursor:default}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+section[hidden]{display:none}
+label{display:block;margin:0 0 12px}
+select,input[type=number],textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input[type=file]{display:block;width:100%;margin-top:6px;padding:20px;border:2px dashed var(--line);border-radius:10px}
+.field{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+textarea{width:100%;min-height:150px;font:13px/1.45 ui-monospace,monospace;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.msg{margin:14px 0 0;min-height:1.5em;overflow-wrap:anywhere}
+footer{margin-top:24px;font-size:.9rem;color:var(--mute)}
+[hidden]{display:none!important}
+#openSearch{display:flex;justify-content:space-between;width:100%;padding:15px 18px;margin:22px 0 12px;text-align:left;color:var(--mute)}
+kbd{border:1px solid var(--line);border-radius:5px;padding:0 6px;font:12px ui-monospace,monospace}
+#drop{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center}
+#drop.over{border-color:var(--acc);background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tool{text-align:left;padding:14px;border-left:4px solid var(--acc)}
+.tool small{display:block;color:var(--mute)}
+#pal{position:fixed;inset:0;background:#0008;padding:10vh 16px}
+#palBox{max-width:560px;margin:auto;background:var(--card);border-radius:14px;padding:12px;max-height:75vh;display:flex;flex-direction:column}
+#q{width:100%;padding:11px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+#results{overflow:auto;margin-top:8px}
+#results button{display:block;width:100%;text-align:left;margin-bottom:5px}
+#results button.sel{border-color:var(--acc);outline:2px solid var(--acc)}
+#results small{display:block;color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zorro" viewBox="0 0 100 100">
+<path d="M14 24 L36 40 L16 58 Z M86 24 L64 40 L84 58 Z" fill="#d9622b"/>
+<path d="M16 52 Q18 30 50 30 Q82 30 84 52 Q80 76 50 92 Q20 76 16 52 Z" fill="#e8772e"/>
+<path d="M18 57 Q36 56 50 72 Q64 56 82 57 Q75 77 50 92 Q25 77 18 57 Z" fill="#fff4e4"/>
+<circle cx="36" cy="55" r="4.5" fill="#2b1d16"/><circle cx="64" cy="55" r="4.5" fill="#2b1d16"/>
+<ellipse cx="50" cy="74" rx="6" ry="4.5" fill="#2b1d16"/>
+<path d="M42 82 Q50 88 58 82" fill="none" stroke="#2b1d16" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M24 37 Q24 8 50 8 Q76 8 76 37 Z" fill="#f4bd27"/>
+<rect x="17" y="34" width="66" height="8" rx="4" fill="#d99c0b"/>
+<rect x="45" y="8" width="10" height="26" rx="4" fill="#ffd75a"/>
+</symbol></svg>
+<main>
+<h1><svg width="1.3em" height="1.3em" style="vertical-align:-.3em" aria-hidden="true"><use href="#zorro"/></svg> Melbox</h1>
+<p>Herramientas para tus archivos. Tus archivos se procesan en tu navegador y no se suben a ningún servidor.</p>
+
+<div id="home">
+<button id="openSearch"><span>¿Qué necesitás hacer? Buscá una herramienta…</span><kbd>Ctrl K</kbd></button>
+<div id="drop">
+<svg width="120" height="120" role="img" aria-label="Zorro con casco, mascota de Melbox"><use href="#zorro"/></svg>
+<p>Soltá tus archivos acá y te muestro qué podés hacer con ellos.</p>
+<button class="go" id="pick">Elegir archivos</button>
+<input id="anyFiles" type="file" multiple hidden>
+<div class="msg" id="dropMsg" aria-live="polite"></div>
+<div class="grid" id="suggest"></div>
+</div>
+<nav id="cats" aria-label="Categorías"></nav>
+<div class="grid" id="cards"></div>
+</div>
+<button id="back" hidden style="margin:20px 0 12px">← Volver al inicio</button>
+
+<section id="img" hidden>
+<h2>Convertir, comprimir y redimensionar</h2>
+<p>La imagen se vuelve a generar, así que se eliminan los metadatos como la ubicación.</p>
+<label>Elegí una o varias imágenes<input id="imgFiles" type="file" accept="image/*" multiple></label>
+<div class="row">
+<label>Formato<br><select id="imgType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+<label>Calidad (1 a 100)<br><input id="imgQ" type="number" min="1" max="100" value="80"></label>
+<label>Ancho máximo en px<br><input id="imgW" type="number" min="1" placeholder="original"></label>
+</div>
+<button class="go" id="imgGo">Procesar imágenes</button>
+<div class="msg" id="imgMsg" aria-live="polite"></div>
+</section>
+
+<section id="pdf" hidden>
+<h2>Unir PDF e imágenes en un PDF</h2>
+<p>Se unen en el orden en que aparecen en la lista. Admite PDF, JPG y PNG.</p>
+<label>Elegí los archivos<input id="pdfFiles" type="file" accept="application/pdf,image/jpeg,image/png" multiple></label>
+<div id="pdfList"></div>
+<button class="go" id="pdfGo">Crear PDF</button>
+<div class="msg" id="pdfMsg" aria-live="polite"></div>
+</section>
+
+<section id="data" hidden>
+<h2>JSON y CSV</h2>
+<p>Pegá el texto y elegí la dirección. El JSON debe ser una lista de objetos.</p>
+<textarea id="dataIn" placeholder='[{"nombre":"Ana","nota":9}]' aria-label="Entrada"></textarea>
+<div class="row"><button class="go" id="toCsv">JSON a CSV</button><button class="go" id="toJson">CSV a JSON</button></div>
+<div class="msg" id="dataMsg" aria-live="polite"></div>
+<textarea id="dataOut" readonly aria-label="Resultado"></textarea>
+<button id="dataSave">Descargar resultado</button>
+</section>
+
+<section id="cut" hidden>
+<h2>Extraer y rotar páginas de un PDF</h2>
+<p>Escribí las páginas, por ejemplo 1-3,5. Si lo dejás vacío se usan todas.</p>
+<label>Archivo PDF<input id="cutFile" type="file" accept="application/pdf"></label>
+<div class="row">
+<label>Páginas<br><input id="cutPages" placeholder="todas" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px"></label>
+<label>Girar<br><select id="cutRot"><option value="0">Sin girar</option><option value="90">90° a la derecha</option><option value="180">180°</option><option value="270">90° a la izquierda</option></select></label>
+</div>
+<button class="go" id="cutGo">Crear PDF</button>
+<div class="msg" id="cutMsg" aria-live="polite"></div>
+</section>
+
+<section id="audio" hidden>
+<h2>Cortar audio y pasarlo a WAV</h2>
+<p>Admite los formatos de audio que tu navegador pueda leer. Archivos de hasta 50 MB.</p>
+<label>Archivo de audio<input id="auFile" type="file" accept="audio/*"></label>
+<div class="row">
+<label>Desde (segundos)<br><input id="auFrom" type="number" min="0" step="0.1" value="0"></label>
+<label>Hasta (segundos)<br><input id="auTo" type="number" min="0" step="0.1" placeholder="final"></label>
+</div>
+<button class="go" id="auGo">Crear WAV</button>
+<div class="msg" id="auMsg" aria-live="polite"></div>
+</section>
+
+<section id="mini" hidden>
+<h2>Crear miniatura</h2>
+<p>Subí un video, imagen, audio, PDF o texto. Se analiza en tu navegador. En videos y audios, además, escucha lo que se dice.</p>
+<div style="border:2px dashed #8886;border-radius:12px;padding:12px;margin-bottom:12px">
+<label>Sin archivo: escribí de qué trata y dibujo las imágenes<input id="miniIdea" class="field" style="width:100%" maxlength="80" placeholder="Cómo hacer monedas en Roblox Studio"></label>
+<button class="go" id="miniDraw">Dibujar miniaturas</button>
+</div>
+<label>O subí un archivo<input id="miniFile" type="file" accept=".mp4,.webm,.mov,.m4v,.jpg,.jpeg,.png,.webp,.mp3,.wav,.m4a,.ogg,.flac,.pdf,.txt,.srt,.vtt"></label>
+<div class="msg" id="miniMsg" aria-live="polite" style="margin:0 0 12px"></div>
+<div id="miniHear" hidden style="border:2px solid #2f9e6e88;border-radius:12px;padding:12px;margin-bottom:14px">
+<b>Lo que se escucha</b>
+<div id="miniHearMsg" class="msg" aria-live="polite" style="margin:6px 0"></div>
+<div class="row"><label>Idioma del audio<br><select id="miniLang"><option value="spanish">Español</option><option value="english">Inglés</option><option value="portuguese">Portugués</option></select></label>
+<label>Precisión<br><select id="miniQuality"><option value="base">Normal (descarga unos 80 MB)</option><option value="small">Mejor, más lenta (descarga mucho más)</option></select></label>
+<button class="go" id="miniListen">Escuchar de nuevo</button></div>
+<div id="miniHeard" hidden>
+<div id="miniIdeas"></div>
+<label>Transcripción (puede tener errores)<textarea id="miniText" class="field" style="width:100%" rows="5"></textarea></label>
+<button class="go" id="miniTxt">Descargar transcripción</button>
+</div>
+</div>
+<div id="miniWork" hidden>
+<p style="margin:0 0 6px"><b>Diseños para este archivo</b> (tocá uno)</p>
+<div id="miniDesigns" class="row" style="margin-bottom:8px"></div>
+<button class="go" id="miniMore" style="margin-bottom:14px">Generar otros diseños</button>
+<p style="margin:0 0 6px"><b>Imagen de fondo</b></p>
+<div id="miniShots" class="row" style="margin-bottom:12px"></div>
+<canvas id="miniCanvas" width="1280" height="720" style="width:100%;border-radius:10px;margin-bottom:6px;cursor:crosshair"></canvas>
+<small style="display:block;margin-bottom:12px">Tocá la miniatura para marcar a dónde apunta la flecha o qué agranda la lupa. Posición y alineación se usan en el tipo Impacto.</small>
+<label>Título<input id="miniTitle" class="field" style="width:100%" maxlength="80"></label>
+<div class="row">
+<label>Tipo<br><select id="miniType"><option>Impacto</option><option>Dos momentos</option><option>Franja lateral</option><option>Banda inferior</option><option>Foto inclinada</option><option>Collage</option><option>Lupa</option><option>Número gigante</option><option>Pregunta</option><option>Cine</option></select></label>
+<label id="miniNumBox" hidden>Número<br><input id="miniNum" class="field" maxlength="3" value="1" size="4"></label>
+<label>Estilo<br><select id="miniStyle"><option>Colores del video</option><option>Explosivo</option><option>Gamer neón</option><option>Alerta</option><option>Simple</option></select></label>
+<label>Alineación<br><select id="miniAlign"><option>Izquierda</option><option>Centro</option><option>Derecha</option></select></label>
+<label>Cartelito<br><input id="miniTag" class="field" maxlength="16" value="¡MIRÁ!"></label>
+<label>Flecha y círculo<br><input id="miniArrow" type="checkbox" checked></label>
+</div>
+<div class="row">
+<label>Posición<br><select id="miniPos"><option>Abajo</option><option>Centro</option><option>Arriba</option></select></label>
+<label>Color del texto<br><input id="miniColor" type="color" value="#ffd62e"></label>
+</div>
+<button class="go" id="miniSave">Descargar miniatura (1280 × 720)</button>
+</div>
+</section>
+
+<section id="gen" hidden>
+<h2 id="genTitle"></h2>
+<p id="genDesc"></p>
+<div id="genForm"></div>
+<button class="go" id="genGo">Procesar</button>
+<div class="msg" id="genMsg" aria-live="polite"></div>
+</section>
+
+<section id="sub" hidden>
+<h2>Subtítulos SRT y VTT</h2>
+<p>Elegí un archivo .srt o .vtt (en UTF-8) y se convierte al otro formato.</p>
+<label>Archivo<input id="subFile" type="file" accept=".srt,.vtt"></label>
+<label>Salida<br><select id="subOut"><option value="other">El otro formato (SRT o VTT)</option><option value="txt">Solo texto (TXT)</option></select></label>
+<button class="go" id="subGo">Convertir</button>
+<div class="msg" id="subMsg" aria-live="polite"></div>
+</section>
+
+<footer>Algunas herramientas usan bibliotecas libres (pdf-lib, PDF.js, fflate, js-yaml, qrcode-generator, lamejs, gifenc y mp4box.js) que se descargan desde cdnjs y jsDelivr. La transcripción usa Transformers.js y el modelo Whisper, que se descargan desde jsDelivr y Hugging Face.</footer>
+</main>
+
+<div id="pal" hidden role="dialog" aria-modal="true" aria-label="Buscador">
+<div id="palBox">
+<input id="q" placeholder="Buscar herramienta o formato…" autocomplete="off" aria-label="Buscar">
+<div id="results"></div>
+<small>↑ ↓ para moverte, Enter para abrir, Esc para cerrar</small>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const base = name => name.replace(/\.[^.]+$/, "");
+const kb = n => (n / 1024).toFixed(0) + " KB";
+async function save(filename, blob) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+// Muestra un botón de descarga por cada resultado
+function offer(box, filename, blob, note) {
+  const b = document.createElement("button");
+  b.textContent = "Descargar " + filename + (note ? " (" + note + ")" : "");
+  b.style.margin = "0 8px 8px 0";
+  b.onclick = () => save(filename, blob).catch(() => alertIn(box, "No se completó la descarga."));
+  box.appendChild(b);
+}
+function alertIn(box, text) {
+  const p = document.createElement("div");
+  p.textContent = text;
+  box.appendChild(p);
+}
+
+function run(button, box, job) {
+  $(button).onclick = async () => {
+    const out = $(box);
+    out.textContent = "";
+    $(button).disabled = true;
+    try { await job(out); }
+    catch (e) { alertIn(out, "Error: " + e.message); }
+    $(button).disabled = false;
+  };
+}
+
+// ---------- Imágenes ----------
+run("imgGo", "imgMsg", async out => {
+  const files = [...$("imgFiles").files];
+  if (!files.length) throw new Error("elegí al menos una imagen.");
+  const type = $("imgType").value;
+  const q = Math.min(100, Math.max(1, Number($("imgQ").value) || 80)) / 100;
+  const maxW = Number($("imgW").value) || Infinity;
+  for (const f of files) {
+    try {
+      const bmp = await createImageBitmap(f);
+      const k = Math.min(1, maxW / bmp.width);
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(bmp.width * k));
+      c.height = Math.max(1, Math.round(bmp.height * k));
+      const g = c.getContext("2d");
+      if (type === "image/jpeg") { g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); }
+      g.drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, type, q));
+      if (!blob) throw new Error("no se pudo generar");
+      const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[blob.type];
+      offer(out, base(f.name) + "." + ext, blob, kb(f.size) + " → " + kb(blob.size));
+    } catch (e) { alertIn(out, f.name + ": tu navegador no pudo procesarla."); }
+  }
+});
+
+// ---------- PDF ----------
+$("pdfFiles").onchange = () => {
+  $("pdfList").textContent = "";
+  [...$("pdfFiles").files].forEach((f, i) => alertIn($("pdfList"), (i + 1) + ". " + f.name));
+};
+run("pdfGo", "pdfMsg", async out => {
+  const files = [...$("pdfFiles").files];
+  if (!files.length) throw new Error("elegí al menos un archivo.");
+  if (!window.PDFLib) throw new Error("no se pudo cargar la biblioteca de PDF. Revisá la conexión.");
+  const doc = await PDFLib.PDFDocument.create();
+  for (const f of files) {
+    const bytes = await f.arrayBuffer();
+    if (f.type === "application/pdf") {
+      const src = await PDFLib.PDFDocument.load(bytes);
+      (await doc.copyPages(src, src.getPageIndices())).forEach(p => doc.addPage(p));
+    } else {
+      const img = f.type === "image/png" ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+      doc.addPage([img.width, img.height]).drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+    }
+  }
+  offer(out, "unido.pdf", new Blob([await doc.save()], { type: "application/pdf" }), doc.getPageCount() + " páginas");
+});
+
+// ---------- JSON y CSV ----------
+function jsonToCsv(text) {
+  const rows = JSON.parse(text);
+  if (!Array.isArray(rows) || !rows.length || rows.some(r => !r || typeof r !== "object" || Array.isArray(r)))
+    throw new Error("se necesita una lista de objetos.");
+  const keys = [...new Set(rows.flatMap(Object.keys))];
+  const cell = v => {
+    const s = v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  return [keys.map(cell).join(","), ...rows.map(r => keys.map(k => cell(r[k])).join(","))].join("\n");
+}
+function parseCsv(text) {
+  const rows = []; let row = [], v = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const first = text.split("\n")[0];
+  const sep = first.split(";").length > first.split(",").length ? ";" : ",";
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch !== '"') v += ch;
+      else if (text[i + 1] === '"') { v += '"'; i++; }
+      else quoted = false;
+    } else if (ch === '"' && v === "") quoted = true;
+    else if (ch === sep) { row.push(v); v = ""; }
+    else if (ch === "\n") { row.push(v); rows.push(row); row = []; v = ""; }
+    else v += ch;
+  }
+  if (quoted) throw new Error("hay comillas sin cerrar.");
+  if (v !== "" || row.length) { row.push(v); rows.push(row); }
+  return rows.filter(r => r.length > 1 || r[0] !== "");
+}
+function csvToJson(text) {
+  const [head, ...body] = parseCsv(text);
+  if (!head || !body.length) throw new Error("se necesita una fila de títulos y al menos una de datos.");
+  return JSON.stringify(body.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""]))), null, 2);
+}
+let dataExt = "txt";
+function convertData(fn, ext) {
+  $("dataMsg").textContent = "";
+  try { $("dataOut").value = fn($("dataIn").value); dataExt = ext; }
+  catch (e) { $("dataOut").value = ""; $("dataMsg").textContent = "Error: " + e.message; }
+}
+$("toCsv").onclick = () => convertData(jsonToCsv, "csv");
+$("toJson").onclick = () => convertData(csvToJson, "json");
+$("dataSave").onclick = () => {
+  if (!$("dataOut").value) { $("dataMsg").textContent = "Todavía no hay resultado."; return; }
+  save("datos." + dataExt, new Blob([$("dataOut").value], { type: "text/plain" }))
+    .catch(() => $("dataMsg").textContent = "No se completó la descarga.");
+};
+
+// ---------- Subtítulos ----------
+function convertSub(text, toVtt) {
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").trim();
+  if (toVtt) return "WEBVTT\n\n" + text.replace(/(\d\d:\d\d:\d\d),(\d{3})/g, "$1.$2") + "\n";
+  const cues = text.split(/\n{2,}/).map(block => {
+    const lines = block.split("\n");
+    const i = lines.findIndex(l => l.includes("-->"));
+    if (i < 0 || /^(NOTE|STYLE|REGION)/.test(lines[0])) return null;
+    const times = lines[i].split("-->").map(t => {
+      let s = t.trim().split(/\s+/)[0];
+      if (s.split(":").length === 2) s = "00:" + s;
+      return s.replace(".", ",");
+    });
+    return times.join(" --> ") + "\n" + lines.slice(i + 1).join("\n");
+  }).filter(Boolean);
+  if (!cues.length) throw new Error("no encontré subtítulos en el archivo.");
+  return cues.map((c, n) => (n + 1) + "\n" + c).join("\n\n") + "\n";
+}
+run("subGo", "subMsg", async out => {
+  const f = $("subFile").files[0];
+  if (!f) throw new Error("elegí un archivo.");
+  const toTxt = $("subOut").value === "txt";
+  const toVtt = !toTxt && /\.srt$/i.test(f.name);
+  let result = convertSub(await f.text(), toVtt);
+  if (toTxt) result = result.trim().split("\n\n").map(c => c.split("\n").slice(2).join("\n").replace(/<[^>]+>/g, "")).join("\n") + "\n";
+  offer(out, base(f.name) + (toTxt ? ".txt" : toVtt ? ".vtt" : ".srt"), new Blob([result], { type: "text/plain" }));
+});
+
+// ---------- Extraer y rotar páginas ----------
+function parsePages(text, total) {
+  if (!text.trim()) return [...Array(total).keys()];
+  return text.split(",").flatMap(part => {
+    const m = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    const from = m && Number(m[1]), to = m && Number(m[2] || m[1]);
+    if (!m || from < 1 || to > total || from > to) throw new Error("rango no válido. El PDF tiene " + total + " páginas.");
+    return Array.from({ length: to - from + 1 }, (_, i) => from - 1 + i);
+  });
+}
+run("cutGo", "cutMsg", async out => {
+  const f = $("cutFile").files[0];
+  if (!f) throw new Error("elegí un PDF.");
+  if (!window.PDFLib) throw new Error("no se pudo cargar la biblioteca de PDF. Revisá la conexión.");
+  const src = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+  const doc = await PDFLib.PDFDocument.create();
+  const turn = Number($("cutRot").value);
+  (await doc.copyPages(src, parsePages($("cutPages").value, src.getPageCount()))).forEach(p => {
+    p.setRotation(PDFLib.degrees((p.getRotation().angle + turn) % 360));
+    doc.addPage(p);
+  });
+  offer(out, base(f.name) + "-paginas.pdf", new Blob([await doc.save()], { type: "application/pdf" }), doc.getPageCount() + " páginas");
+});
+
+// ---------- Audio ----------
+function toWav(buf, from, to) {
+  const rate = buf.sampleRate, ch = buf.numberOfChannels;
+  const a = Math.floor(from * rate), b = Math.min(buf.length, Math.floor(to * rate));
+  if (!(b > a) || a < 0) throw new Error("el tramo elegido no es válido.");
+  const size = (b - a) * ch * 2, v = new DataView(new ArrayBuffer(44 + size));
+  const str = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + size, true); str(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * ch * 2, true);
+  v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, size, true);
+  const data = [...Array(ch).keys()].map(c => buf.getChannelData(c));
+  let o = 44;
+  for (let i = a; i < b; i++) for (let c = 0; c < ch; c++, o += 2) {
+    const x = Math.max(-1, Math.min(1, data[c][i]));
+    v.setInt16(o, x < 0 ? x * 32768 : x * 32767, true);
+  }
+  return new Blob([v.buffer], { type: "audio/wav" });
+}
+run("auGo", "auMsg", async out => {
+  const f = $("auFile").files[0];
+  if (!f) throw new Error("elegí un archivo de audio.");
+  if (f.size > 50 * 1024 * 1024) throw new Error("el archivo supera los 50 MB.");
+  const ctx = new AudioContext();
+  try {
+    const buf = await ctx.decodeAudioData(await f.arrayBuffer()).catch(() => { throw new Error("tu navegador no puede leer ese audio."); });
+    const wav = toWav(buf, Number($("auFrom").value) || 0, Number($("auTo").value) || buf.duration);
+    offer(out, base(f.name) + "-corte.wav", wav, kb(wav.size));
+  } finally { ctx.close(); }
+});
+
+// ---------- Portada y buscador ----------
+const set = (id, v) => () => { $(id).value = v; };
+// [categoría, nombre, descripción, sección, input, extensiones, preparación]
+const IMG = "jpg jpeg png webp gif bmp avif";
+const TOOLS = [
+  ["Imágenes", "Convertir imagen", "Pasar a JPG, PNG o WebP", "img", "imgFiles", IMG],
+  ["Imágenes", "Comprimir imagen", "Bajar el peso en JPG", "img", "imgFiles", IMG, () => { $("imgType").value = "image/jpeg"; $("imgQ").value = 65; }],
+  ["Imágenes", "Redimensionar imagen", "Achicar a un ancho máximo", "img", "imgFiles", IMG, set("imgW", 1280)],
+  ["Imágenes", "Quitar metadatos", "Borrar ubicación y datos de cámara", "img", "imgFiles", IMG],
+  ["PDF", "Unir PDF", "Juntar varios PDF en uno", "pdf", "pdfFiles", "pdf jpg jpeg png"],
+  ["PDF", "Imágenes a PDF", "Crear un PDF con JPG o PNG", "pdf", "pdfFiles", "jpg jpeg png"],
+  ["PDF", "Extraer páginas", "Quedarte con algunas páginas", "cut", "cutFile", "pdf"],
+  ["PDF", "Rotar PDF", "Girar páginas", "cut", "cutFile", "pdf", set("cutRot", "90")],
+  ["Audio", "Cortar audio", "Recortar un tramo y guardarlo en WAV", "audio", "auFile", "mp3 wav m4a ogg flac aac opus"],
+  ["Audio", "Convertir audio a WAV", "Desde MP3, M4A, OGG y otros", "audio", "auFile", "mp3 m4a ogg flac aac opus"],
+  ["Datos", "JSON a CSV", "Convertir una lista de objetos", "data", null, "json"],
+  ["Datos", "CSV a JSON", "Convertir una tabla a JSON", "data", null, "csv"],
+  ["Subtítulos", "SRT a VTT", "Subtítulos para la web", "sub", "subFile", "srt", set("subOut", "other")],
+  ["Subtítulos", "VTT a SRT", "Formato clásico de subtítulos", "sub", "subFile", "vtt", set("subOut", "other")],
+  ["Subtítulos", "Subtítulos a texto", "Quitar los tiempos", "sub", "subFile", "srt vtt", set("subOut", "txt")],
+].map(([cat, name, desc, section, input, ext, prep]) => ({ cat, name, desc, section, input, ext: ext.split(" "), prep }));
+// ---------- Herramientas adicionales ----------
+const outBlob = (name, data, type, note) => ({ name, blob: data instanceof Blob ? data : new Blob([data], { type }), note });
+const need = (lib, what) => { if (!window[lib]) throw new Error("no se pudo cargar la biblioteca de " + what + ". Revisá la conexión."); return window[lib]; };
+const PDF_T = "application/pdf";
+const loadPdf = async f => need("PDFLib", "PDF").PDFDocument.load(await f.arrayBuffer());
+const savePdf = async (doc, name) => outBlob(name, await doc.save(), PDF_T, doc.getPageCount() + " páginas");
+async function pickPages(f, indexes, name) {
+  const src = await loadPdf(f), doc = await PDFLib.PDFDocument.create();
+  (await doc.copyPages(src, indexes(src.getPageCount()))).forEach(p => doc.addPage(p));
+  return savePdf(doc, name);
+}
+const zipOut = (name, entries) => outBlob(name, need("fflate", "ZIP").zipSync(entries), "application/zip", Object.keys(entries).length + " archivos");
+const bytesOf = async f => new Uint8Array(await f.arrayBuffer());
+function unique(entries, name) {
+  let n = name, i = 2;
+  while (n in entries) n = i++ + "-" + name;
+  return n;
+}
+const toBlob = (c, type, q) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("no se pudo generar la imagen.")), type, q));
+async function drawImageFile(f, paint) {
+  const bmp = await createImageBitmap(f).catch(() => { throw new Error("tu navegador no puede leer " + f.name + "."); });
+  const c = document.createElement("canvas");
+  c.width = bmp.width; c.height = bmp.height;
+  paint(c.getContext("2d"), c, bmp);
+  return c;
+}
+async function editImages(files, suffix, paint) {
+  const out = [];
+  for (const f of files) {
+    const png = f.type === "image/png";
+    const c = await drawImageFile(f, paint);
+    out.push(outBlob(base(f.name) + "-" + suffix + (png ? ".png" : ".jpg"), await toBlob(c, png ? "image/png" : "image/jpeg", 0.92)));
+  }
+  return out;
+}
+const filtered = filter => (g, c, bmp) => { g.filter = filter; g.drawImage(bmp, 0, 0); };
+async function withAudio(files, job) {
+  if (files.some(f => f.size > 50 * 1024 * 1024)) throw new Error("cada audio puede pesar hasta 50 MB.");
+  const ctx = new AudioContext();
+  try {
+    const bufs = [];
+    for (const f of files) bufs.push(await ctx.decodeAudioData(await f.arrayBuffer()).catch(() => { throw new Error("tu navegador no puede leer " + f.name + "."); }));
+    return await job(bufs, ctx);
+  } finally { ctx.close(); }
+}
+const wavOut = (name, buf) => outBlob(name, toWav(buf, 0, buf.duration));
+async function renderAudio(buf, { gain = 1, speed = 1, channels = buf.numberOfChannels }) {
+  const o = new OfflineAudioContext(channels, Math.max(1, Math.ceil(buf.length / speed)), buf.sampleRate);
+  const s = o.createBufferSource(), g = o.createGain();
+  s.buffer = buf; s.playbackRate.value = speed; g.gain.value = gain;
+  s.connect(g).connect(o.destination); s.start();
+  return o.startRendering();
+}
+function sqlInsert(text, table) {
+  const [head, ...body] = parseCsv(text);
+  if (!head || !body.length) throw new Error("se necesita una fila de títulos y al menos una de datos.");
+  const id = s => '"' + s.replace(/"/g, '""') + '"';
+  const val = v => v === "" ? "NULL" : /^-?(0|[1-9]\d*)(\.\d+)?$/.test(v) ? v : "'" + v.replace(/'/g, "''") + "'";
+  return body.map(r => "INSERT INTO " + id(table) + " (" + head.map(id).join(", ") + ") VALUES (" + head.map((h, i) => val(r[i] ?? "")).join(", ") + ");").join("\n") + "\n";
+}
+function shiftSub(text, secs) {
+  return text.replace(/(\d\d):(\d\d):(\d\d)([,.])(\d{3})/g, (m, h, mi, s, sep, ms) => {
+    let t = Math.max(0, Math.round(((+h * 3600) + (+mi * 60) + +s + secs) * 1000 + +ms));
+    const p = (n, w = 2) => String(n).padStart(w, "0");
+    return p(Math.floor(t / 3600000)) + ":" + p(Math.floor(t / 60000) % 60) + ":" + p(Math.floor(t / 1000) % 60) + sep + p(t % 1000, 3);
+  });
+}
+const num = (v, d) => v === "" || Number.isNaN(Number(v)) ? d : Number(v);
+const oneText = async (files, ext, type, fn) => outBlob(base(files[0].name) + ext, fn(await files[0].text()), type);
+
+// campos: [id, etiqueta, tipo o lista de opciones, valor inicial]
+function add(cat, name, desc, ext, run, extra = {}) {
+  TOOLS.push({ cat, name, desc, section: "gen", input: extra.noFile ? null : "genFiles", ext: ext ? ext.split(" ") : [], run, fields: [], ...extra });
+}
+const PAGES = [["pages", "Páginas (por ejemplo 1-3,5)", "text", ""]];
+
+add("PDF", "Separar todas las páginas", "Un PDF por página, dentro de un ZIP", "pdf", async ([f]) => {
+  const src = await loadPdf(f), entries = {};
+  if (src.getPageCount() > 300) throw new Error("el límite es de 300 páginas.");
+  for (let i = 0; i < src.getPageCount(); i++) {
+    const d = await PDFLib.PDFDocument.create();
+    d.addPage((await d.copyPages(src, [i]))[0]);
+    entries["pagina-" + String(i + 1).padStart(3, "0") + ".pdf"] = await d.save();
+  }
+  return zipOut(base(f.name) + "-paginas.zip", entries);
+});
+add("PDF", "Eliminar páginas", "Quitar las páginas que indiques", "pdf", ([f], o) => {
+  if (!o.pages.trim()) throw new Error("indicá qué páginas eliminar.");
+  return pickPages(f, n => {
+    const gone = new Set(parsePages(o.pages, n)), keep = [...Array(n).keys()].filter(i => !gone.has(i));
+    if (!keep.length) throw new Error("no quedaría ninguna página.");
+    return keep;
+  }, base(f.name) + "-sin-paginas.pdf");
+}, { fields: PAGES });
+add("PDF", "Reordenar páginas", "Escribí el orden nuevo, por ejemplo 3,1-2", "pdf", ([f], o) => {
+  if (!o.pages.trim()) throw new Error("escribí el orden nuevo.");
+  return pickPages(f, n => parsePages(o.pages, n), base(f.name) + "-reordenado.pdf");
+}, { fields: PAGES });
+add("PDF", "Numerar páginas", "Agregar el número al pie", "pdf", async ([f], o) => {
+  const doc = await loadPdf(f), font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  const pages = doc.getPages(), start = Math.trunc(num(o.start, 1));
+  pages.forEach((p, i) => {
+    const t = String(start + i), box = p.getCropBox();
+    p.drawText(t, { x: box.x + (box.width - font.widthOfTextAtSize(t, 11)) / 2, y: box.y + 22, size: 11, font });
+  });
+  return savePdf(doc, base(f.name) + "-numerado.pdf");
+}, { fields: [["start", "Empezar en", "number", "1"]] });
+add("PDF", "Marca de agua en PDF", "Texto en diagonal en cada página", "pdf", async ([f], o) => {
+  if (!o.text.trim()) throw new Error("escribí el texto.");
+  const doc = await loadPdf(f), font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  doc.getPages().forEach(p => {
+    const { width, height } = p.getSize();
+    const size = Math.min(90, Math.hypot(width, height) * 0.7 / font.widthOfTextAtSize(o.text, 1));
+    const half = font.widthOfTextAtSize(o.text, size) / 2, a = Math.PI / 4;
+    p.drawText(o.text, { x: width / 2 - half * Math.cos(a), y: height / 2 - half * Math.sin(a), size, font, rotate: PDFLib.degrees(45), opacity: 0.22 });
+  });
+  return savePdf(doc, base(f.name) + "-marca.pdf");
+}, { fields: [["text", "Texto", "text", "BORRADOR"]] });
+add("PDF", "Quitar metadatos del PDF", "Copia las páginas a un PDF sin autor ni título (no conserva marcadores ni formularios)", "pdf", async ([f]) => {
+  const src = await loadPdf(f), doc = await PDFLib.PDFDocument.create({ updateMetadata: false });
+  (await doc.copyPages(src, src.getPageIndices())).forEach(p => doc.addPage(p));
+  return savePdf(doc, base(f.name) + "-limpio.pdf");
+});
+async function openPdfJs(f) {
+  const lib = need("pdfjsLib", "lectura de PDF");
+  return lib.getDocument({ data: await bytesOf(f), isEvalSupported: false }).promise;
+}
+add("PDF", "PDF a JPG", "Cada página como imagen", "pdf", async ([f], o) => {
+  const pdf = await openPdfJs(f), entries = {};
+  const list = parsePages(o.pages, pdf.numPages);
+  if (list.length > 100) throw new Error("convertí hasta 100 páginas por vez.");
+  for (const i of list) {
+    const page = await pdf.getPage(i + 1), view = page.getViewport({ scale: Number(o.dpi) / 72 });
+    if (view.width > 8000 || view.height > 8000) throw new Error("la página es demasiado grande para esa resolución.");
+    const c = document.createElement("canvas");
+    c.width = view.width; c.height = view.height;
+    await page.render({ canvasContext: c.getContext("2d"), viewport: view }).promise;
+    entries["pagina-" + (i + 1) + ".jpg"] = await bytesOf(await toBlob(c, "image/jpeg", 0.9));
+  }
+  const names = Object.keys(entries);
+  return names.length === 1 ? outBlob(base(f.name) + ".jpg", entries[names[0]], "image/jpeg") : zipOut(base(f.name) + "-imagenes.zip", entries);
+}, { fields: [...PAGES, ["dpi", "Resolución (ppp)", ["72", "144", "216"], "144"]] });
+add("PDF", "PDF a texto", "Extraer el texto (no sirve para escaneos)", "pdf", async ([f]) => {
+  const pdf = await openPdfJs(f), parts = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const content = await (await pdf.getPage(i)).getTextContent();
+    parts.push(content.items.map(t => (t.str || "") + (t.hasEOL ? "\n" : "")).join(""));
+  }
+  const text = parts.join("\n\n");
+  if (!text.trim()) throw new Error("no encontré texto; puede ser un escaneo.");
+  return outBlob(base(f.name) + ".txt", text, "text/plain");
+});
+
+add("Imágenes", "Rotar o voltear imagen", "Girar 90° o espejar", IMG, (files, o) => editImages(files, "girada", (g, c, bmp) => {
+  const side = o.how === "Girar a la derecha" || o.how === "Girar a la izquierda";
+  c.width = side ? bmp.height : bmp.width; c.height = side ? bmp.width : bmp.height;
+  g.translate(c.width / 2, c.height / 2);
+  if (o.how === "Girar a la derecha") g.rotate(Math.PI / 2);
+  if (o.how === "Girar a la izquierda") g.rotate(-Math.PI / 2);
+  if (o.how === "Espejo horizontal") g.scale(-1, 1);
+  if (o.how === "Espejo vertical") g.scale(1, -1);
+  g.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
+}), { multi: true, fields: [["how", "Acción", ["Girar a la derecha", "Girar a la izquierda", "Espejo horizontal", "Espejo vertical"]]] });
+add("Imágenes", "Blanco y negro", "Escala de grises", IMG, files => editImages(files, "gris", filtered("grayscale(1)")), { multi: true });
+add("Imágenes", "Invertir colores", "Efecto negativo", IMG, files => editImages(files, "negativo", filtered("invert(1)")), { multi: true });
+add("Imágenes", "Desenfocar imagen", "Desenfoque de toda la foto", IMG, (files, o) => editImages(files, "desenfocada", filtered("blur(" + Math.max(1, num(o.r, 8)) + "px)")), { multi: true, fields: [["r", "Intensidad (px)", "number", "8"]] });
+add("Imágenes", "Marca de agua en imagen", "Texto en la esquina inferior", IMG, (files, o) => editImages(files, "marca", (g, c, bmp) => {
+  g.drawImage(bmp, 0, 0);
+  const size = Math.max(14, Math.round(c.width / 22));
+  g.font = "bold " + size + "px sans-serif"; g.textAlign = "right";
+  g.lineWidth = size / 7; g.strokeStyle = "#0009"; g.fillStyle = "#fff";
+  g.strokeText(o.text, c.width - size / 2, c.height - size / 2, c.width - size);
+  g.fillText(o.text, c.width - size / 2, c.height - size / 2, c.width - size);
+}), { multi: true, fields: [["text", "Texto", "text", "Melbox"]] });
+add("Imágenes", "Reducir imagen a KB", "Bajar el peso hasta un límite", IMG, async ([f], o) => {
+  const limit = num(o.kb, 200) * 1024;
+  const full = await drawImageFile(f, (g, c, bmp) => { g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0); });
+  for (let k = 1; k > 0.05; k *= 0.8) {
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(full.width * k)); c.height = Math.max(1, Math.round(full.height * k));
+    c.getContext("2d").drawImage(full, 0, 0, c.width, c.height);
+    for (const q of [0.9, 0.75, 0.6, 0.45]) {
+      const b = await toBlob(c, "image/jpeg", q);
+      if (b.size <= limit) return outBlob(base(f.name) + "-reducida.jpg", b, "", kb(b.size) + ", " + c.width + "×" + c.height);
+    }
+  }
+  throw new Error("no pude llegar a ese peso.");
+}, { fields: [["kb", "Peso máximo (KB)", "number", "200"]] });
+add("Imágenes", "Crear código QR", "A partir de un texto o enlace", "", (files, o) => {
+  if (!o.text.trim()) throw new Error("escribí el texto o enlace.");
+  const make = need("qrcode", "códigos QR");
+  make.stringToBytes = s => [...new TextEncoder().encode(s)];
+  const qr = make(0, "M"); qr.addData(o.text);
+  try { qr.make(); } catch { throw new Error("el texto es demasiado largo para un QR."); }
+  const n = qr.getModuleCount(), px = 10, c = document.createElement("canvas");
+  c.width = c.height = (n + 8) * px;
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect((k + 4) * px, (r + 4) * px, px, px);
+  return toBlob(c, "image/png").then(b => outBlob("qr.png", b));
+}, { noFile: true, fields: [["text", "Texto o enlace", "text", ""]] });
+
+const AUDIO = "mp3 wav m4a ogg flac aac opus";
+add("Audio", "Unir audios", "En el orden elegido, salida WAV", AUDIO, files => {
+  if (files.length < 2) throw new Error("elegí al menos dos audios.");
+  return withAudio(files, (bufs, ctx) => {
+    const ch = Math.max(...bufs.map(b => b.numberOfChannels));
+    const all = ctx.createBuffer(ch, bufs.reduce((s, b) => s + b.length, 0), ctx.sampleRate);
+    let at = 0;
+    bufs.forEach(b => { for (let c = 0; c < ch; c++) all.copyToChannel(b.getChannelData(Math.min(c, b.numberOfChannels - 1)), c, at); at += b.length; });
+    return wavOut("unidos.wav", all);
+  });
+}, { multi: true });
+add("Audio", "Cambiar volumen", "De 0 a 300 %, salida WAV", AUDIO, ([f], o) => withAudio([f], async ([b]) => wavOut(base(f.name) + "-volumen.wav", await renderAudio(b, { gain: Math.min(3, Math.max(0, num(o.v, 100) / 100)) }))), { fields: [["v", "Volumen (%)", "number", "150"]] });
+add("Audio", "Cambiar velocidad", "También cambia el tono, salida WAV", AUDIO, ([f], o) => withAudio([f], async ([b]) => wavOut(base(f.name) + "-velocidad.wav", await renderAudio(b, { speed: Number(o.s) }))), { fields: [["s", "Velocidad", ["0.5", "0.75", "1.25", "1.5", "2"], "1.5"]] });
+add("Audio", "Convertir a mono", "Un solo canal, salida WAV", AUDIO, ([f]) => withAudio([f], async ([b]) => wavOut(base(f.name) + "-mono.wav", await renderAudio(b, { channels: 1 }))));
+
+add("Datos", "Ordenar JSON", "Validar y dar formato", "json", files => oneText(files, "-ordenado.json", "application/json", t => JSON.stringify(JSON.parse(t), null, 2)));
+add("Datos", "JSON a YAML", "Convertir a YAML", "json", files => oneText(files, ".yaml", "text/plain", t => need("jsyaml", "YAML").dump(JSON.parse(t))));
+add("Datos", "YAML a JSON", "Convertir a JSON", "yaml yml", files => oneText(files, ".json", "application/json", t => JSON.stringify(need("jsyaml", "YAML").load(t), null, 2)));
+add("Datos", "CSV a SQL", "Sentencias INSERT para una base de datos", "csv", (files, o) => oneText(files, ".sql", "text/plain", t => sqlInsert(t, o.table.trim() || "datos")), { fields: [["table", "Nombre de la tabla", "text", "datos"]] });
+add("Datos", "CSV a TSV", "Separado por tabulaciones", "csv", files => oneText(files, ".tsv", "text/plain", t => parseCsv(t).map(r => r.map(v => v.replace(/[\t\n]/g, " ")).join("\t")).join("\n") + "\n"));
+add("Subtítulos", "Ajustar tiempos", "Adelantar o atrasar subtítulos", "srt vtt", ([f], o) => oneText([f], "-ajustado." + f.name.split(".").pop(), "text/plain", t => shiftSub(t, num(o.s, 0))), { fields: [["s", "Segundos (negativo adelanta)", "number", "2"]] });
+
+add("Comprimidos", "Crear ZIP", "Juntar varios archivos", "*", async files => {
+  if (files.reduce((s, f) => s + f.size, 0) > 100 * 1024 * 1024) throw new Error("el total puede pesar hasta 100 MB.");
+  const entries = {};
+  for (const f of files) entries[unique(entries, f.name)] = await bytesOf(f);
+  return zipOut("archivos.zip", entries);
+}, { multi: true });
+add("Comprimidos", "Extraer ZIP", "Ver y descargar su contenido (sin contraseña)", "zip", async ([f]) => {
+  if (f.size > 100 * 1024 * 1024) throw new Error("el ZIP puede pesar hasta 100 MB.");
+  let total = 0, count = 0;
+  const files = need("fflate", "ZIP").unzipSync(await bytesOf(f), { filter: e => {
+    total += e.originalSize; count++;
+    if (total > 300 * 1024 * 1024 || count > 200) throw new Error("el contenido supera 300 MB o 200 archivos.");
+    return !e.name.endsWith("/");
+  } });
+  return Object.entries(files).map(([n, d]) => outBlob(n.split("/").pop(), d, "application/octet-stream", kb(d.length)));
+});
+add("Comprimidos", "Comprimir a GZ", "Un archivo en formato gzip", "*", async ([f]) => outBlob(f.name + ".gz", need("fflate", "ZIP").gzipSync(await bytesOf(f)), "application/gzip"));
+add("Comprimidos", "Extraer GZ", "Descomprimir un .gz", "gz", async ([f]) => {
+  if (f.size > 50 * 1024 * 1024) throw new Error("el archivo puede pesar hasta 50 MB.");
+  return outBlob(f.name.replace(/\.gz$/i, "") || "salida", need("fflate", "ZIP").gunzipSync(await bytesOf(f)), "application/octet-stream");
+});
+
+add("Video", "Sacar una foto del video", "Guardar un fotograma en JPG", "mp4 webm mov m4v", async ([f], o) => {
+  const v = document.createElement("video"), url = URL.createObjectURL(f);
+  const wait = ev => new Promise((ok, no) => {
+    const timer = setTimeout(() => no(new Error("tu navegador no puede leer ese video.")), 10000);
+    v.addEventListener(ev, () => { clearTimeout(timer); ok(); }, { once: true });
+    v.addEventListener("error", () => { clearTimeout(timer); no(new Error("tu navegador no puede leer ese video.")); }, { once: true });
+  });
+  try {
+    v.muted = true; v.preload = "auto";
+    const ready = wait("loadeddata"); v.src = url; await ready;
+    const t = Math.max(0, Math.min(num(o.t, 0), (v.duration || 0) - 0.05));
+    if (t > 0) { const done = wait("seeked"); v.currentTime = t; await done; }
+    const c = document.createElement("canvas");
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext("2d").drawImage(v, 0, 0);
+    return outBlob(base(f.name) + "-foto.jpg", await toBlob(c, "image/jpeg", 0.92));
+  } finally { URL.revokeObjectURL(url); }
+}, { fields: [["t", "Segundo", "number", "1"]] });
+
+// Explica por qué no se pudo abrir un video
+async function videoProblem(f, v) {
+  const head = await f.slice(0, 2e6).text(), tail = await f.slice(Math.max(0, f.size - 4e6)).text(), all = head + tail;
+  const codec = /hvc1|hev1/.test(all) ? "H.265 (HEVC)" : /avc1|avc3/.test(all) ? "H.264" : /av01/.test(all) ? "AV1" : "desconocido";
+  const h264 = !!v.canPlayType('video/mp4; codecs="avc1.42E01E"');
+  const why = !f.size ? "el archivo está vacío (si está en la nube, descargalo primero)"
+    : codec === "H.264" && !h264 ? "esta vista no reproduce H.264. Abrí el index.html en Google Chrome"
+    : codec.startsWith("H.265") ? "usa H.265, que muchos navegadores no leen. Exportalo en H.264"
+    : "puede que esta vista bloquee los videos. Abrí el index.html en Google Chrome";
+  return new Error("no pude abrir el video: " + why + ". [códec: " + codec + ", código: " + (v.error ? v.error.code : "sin respuesta") + "]");
+}
+
+// ---------- Miniaturas ----------
+TOOLS.push({ cat: "Video", name: "Crear miniatura", desc: "Desde un video, imagen, audio, PDF o texto", section: "mini", input: "miniFile",
+  ext: "mp4 webm mov m4v jpg jpeg png webp mp3 wav m4a ogg flac pdf txt srt vtt".split(" ") });
+let shots = [], chosen = 0, job = 0;
+const canvas = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+function cover(g, img, w, h) {
+  const k = Math.max(w / img.width, h / img.height);
+  g.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k);
+}
+// puntaje visual: contraste y nitidez, penaliza imágenes muy oscuras o quemadas
+function lookScore(c) {
+  const s = canvas(96, 54), g = s.getContext("2d");
+  g.drawImage(c, 0, 0, 96, 54);
+  const d = g.getImageData(0, 0, 96, 54).data, y = [];
+  for (let i = 0; i < d.length; i += 4) y.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+  const mean = y.reduce((a, b) => a + b) / y.length;
+  const spread = Math.sqrt(y.reduce((a, b) => a + (b - mean) ** 2, 0) / y.length);
+  let edges = 0;
+  for (let i = 97; i < y.length; i++) edges += Math.abs(y[i] - y[i - 1]) + Math.abs(y[i] - y[i - 96]);
+  const light = mean < 35 || mean > 225 ? 0.25 : 1;
+  return (spread / 80 + edges / y.length / 30) * light;
+}
+async function audioBuffer(f) {
+  if (f.size > 500 * 1024 * 1024) return null;
+  const ctx = new AudioContext();
+  try { return await ctx.decodeAudioData(await f.arrayBuffer()); }
+  catch { return null; }
+  finally { ctx.close(); }
+}
+function loudness(buf, t) {
+  if (!buf) return 0;
+  const d = buf.getChannelData(0), a = Math.max(0, Math.floor((t - 0.5) * buf.sampleRate)), b = Math.min(d.length, Math.floor((t + 0.5) * buf.sampleRate));
+  let sum = 0, n = 0;
+  for (let i = a; i < b; i += 20, n++) sum += d[i] * d[i];
+  return n ? Math.sqrt(sum / n) : 0;
+}
+async function playerShots(f, status) {
+  const v = document.createElement("video"), url = URL.createObjectURL(f);
+  const wait = ev => new Promise((ok, no) => {
+    const fail = () => { clearTimeout(timer); videoProblem(f, v).then(no); };
+    const timer = setTimeout(fail, 30000);
+    v.addEventListener(ev, () => { clearTimeout(timer); ok(); }, { once: true });
+    v.addEventListener("error", fail, { once: true });
+  });
+  try {
+    v.muted = true; v.preload = "auto";
+    const ready = wait("loadeddata"); v.src = url; await ready;
+    const dur = Number.isFinite(v.duration) ? v.duration : 0;
+    const times = dur ? Array.from({ length: 24 }, (_, i) => dur * (i + 0.5) / 24) : [0];
+    status("Escuchando el audio…");
+    const sound = await audioBuffer(f);
+    const list = [];
+    for (const [i, t] of times.entries()) {
+      status("Mirando el video: " + (i + 1) + " de " + times.length);
+      if (dur) { const done = wait("seeked"); v.currentTime = t; await done; }
+      const k = Math.min(1, 1280 / v.videoWidth), c = canvas(Math.round(v.videoWidth * k), Math.round(v.videoHeight * k));
+      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+      list.push({ img: c, t, look: lookScore(c), loud: loudness(sound, t) });
+    }
+    const top = Math.max(...list.map(s => s.loud)) || 1;
+    list.forEach(s => s.score = s.look + 0.6 * s.loud / top);
+    return { list: [...list].sort((a, b) => b.score - a.score).slice(0, 6), all: list, heard: !!sound };
+  } finally { URL.revokeObjectURL(url); }
+}
+// Lee fotogramas clave directo del MP4, para vistas que bloquean el reproductor de video
+async function codecShots(f, status) {
+  if (!window.VideoDecoder || !window.MP4Box) throw new Error("falta el decodificador");
+  if (f.size > 400 * 1024 * 1024) throw new Error("el video supera los 400 MB");
+  const mp4 = MP4Box.createFile(), samples = [];
+  let track = null, failed = null;
+  mp4.onError = e => failed = e;
+  mp4.onReady = info => {
+    track = info.videoTracks[0];
+    if (!track) return;
+    mp4.setExtractionOptions(track.id, null, { nbSamples: 500 });
+    mp4.start();
+  };
+  mp4.onSamples = (id, user, list) => list.forEach(s => { if (s.is_sync) samples.push({ data: s.data.slice(), t: s.cts / s.timescale }); });
+  const STEP = 4 * 1024 * 1024;
+  for (let at = 0; at < f.size; at += STEP) {
+    const chunk = await f.slice(at, at + STEP).arrayBuffer();
+    chunk.fileStart = at;
+    mp4.appendBuffer(chunk);
+    status("Leyendo el video: " + Math.min(100, Math.round((at + STEP) / f.size * 100)) + " %");
+    if (failed) break;
+  }
+  mp4.flush();
+  if (!track || !samples.length) throw new Error("no encontré imágenes en el MP4");
+  const entry = mp4.getTrackById(track.id).mdia.minf.stbl.stsd.entries[0];
+  const box = entry.avcC || entry.hvcC || entry.av1C || entry.vpcC;
+  let description;
+  if (box && !entry.vpcC) {
+    const stream = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+    box.write(stream);
+    description = new Uint8Array(stream.buffer, 8);
+  }
+  const count = Math.min(24, samples.length);
+  const picked = Array.from({ length: count }, (_, i) => samples[Math.floor((i + 0.5) * samples.length / count)]);
+  const list = [];
+  const decoder = new VideoDecoder({
+    output: frame => {
+      const k = Math.min(1, 1280 / frame.displayWidth), c = canvas(Math.round(frame.displayWidth * k), Math.round(frame.displayHeight * k));
+      c.getContext("2d").drawImage(frame, 0, 0, c.width, c.height);
+      list.push({ img: c, t: frame.timestamp / 1e6, look: lookScore(c) });
+      frame.close();
+    },
+    error: e => failed = e,
+  });
+  try {
+    decoder.configure({ codec: track.codec, codedWidth: track.video.width, codedHeight: track.video.height, ...(description && { description }) });
+    for (const s of picked) {
+      decoder.decode(new EncodedVideoChunk({ type: "key", timestamp: Math.round(s.t * 1e6), data: s.data }));
+      await decoder.flush();
+      status("Mirando el video: " + list.length + " de " + picked.length);
+    }
+  } finally { if (decoder.state !== "closed") decoder.close(); }
+  if (!list.length) throw new Error("no pude decodificar el video");
+  return list;
+}
+function rank(list, sound) {
+  list.forEach(s => s.loud = loudness(sound, s.t));
+  const top = Math.max(...list.map(s => s.loud)) || 1;
+  list.forEach(s => s.score = s.look + 0.6 * s.loud / top);
+  return { list: [...list].sort((a, b) => b.score - a.score).slice(0, 6), all: list, heard: !!sound };
+}
+async function videoShots(f, status) {
+  try { return await playerShots(f, status); }
+  catch (first) {
+    if (!/\.(mp4|m4v|mov)$/i.test(f.name)) throw first;
+    status("Probando otra forma de leer el video…");
+    try {
+      const list = await codecShots(f, status);
+      status("Escuchando el audio…");
+      return rank(list, await audioBuffer(f));
+    } catch (second) { throw new Error(first.message + " La segunda forma tampoco funcionó: " + (second.message || second)); }
+  }
+}
+function waveShot(buf) {
+  const c = canvas(1280, 720), g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 1280, 720);
+  grad.addColorStop(0, "#1f2a44"); grad.addColorStop(1, "#b4481f");
+  g.fillStyle = grad; g.fillRect(0, 0, 1280, 720);
+  if (buf) {
+    const values = Array.from({ length: 64 }, (_, i) => loudness(buf, buf.duration * (i + 0.5) / 64));
+    const top = Math.max(...values) || 1;
+    g.fillStyle = "#ffffffb0";
+    values.forEach((v, i) => { const h = 12 + 300 * v / top; g.fillRect(40 + i * 19, 300 - h / 2, 11, h); });
+  }
+  return c;
+}
+const cleanName = n => base(n).replace(/[_-]+/g, " ").trim();
+async function readSource(f, status) {
+  const ext = f.name.split(".").pop().toLowerCase();
+  let title = cleanName(f.name);
+  if (["mp4", "webm", "mov", "m4v"].includes(ext)) {
+    const { list, all, heard } = await videoShots(f, status);
+    return { list, frames: all, title, note: heard ? "Elegí una imagen. Prioricé las nítidas y los momentos con más sonido." : "Elegí una imagen. No pude leer el audio, así que me guié solo por la imagen." };
+  }
+  if (["jpg", "jpeg", "png", "webp"].includes(ext)) {
+    const img = await createImageBitmap(f).catch(() => { throw new Error("no pude leer la imagen."); });
+    return { list: [{ img }], title, note: "Usé tu imagen de fondo." };
+  }
+  if (ext === "pdf") {
+    const pdf = await openPdfJs(f), page = await pdf.getPage(1);
+    const view = page.getViewport({ scale: 1280 / page.getViewport({ scale: 1 }).width });
+    const c = canvas(Math.round(view.width), Math.min(8000, Math.round(view.height)));
+    await page.render({ canvasContext: c.getContext("2d"), viewport: view }).promise;
+    const text = (await page.getTextContent()).items.map(i => i.str.trim()).find(s => s.length > 3);
+    return { list: [{ img: c }], title: text || title, note: "Usé la primera página." };
+  }
+  if (["txt", "srt", "vtt"].includes(ext)) {
+    const line = (await f.text()).split(/\r?\n/).map(l => l.replace(/<[^>]+>/g, "").trim()).find(l => l && !/^(WEBVTT|\d+$)|-->/.test(l));
+    return { list: [{ img: waveShot(null) }], title: line || title, note: "Leí el texto y propuse la primera línea como título." };
+  }
+  status("Escuchando el audio…");
+  const buf = await audioBuffer(f);
+  if (!buf) throw new Error("no pude leer ese audio (máximo 500 MB).");
+  return { list: [{ img: waveShot(buf) }], title, note: "Dibujé el fondo con la forma de tu audio." };
+}
+const STYLES = {
+  "Explosivo": { color: "#ffe500", box: "#e3001b", boxText: "#ffffff", frame: "#ffe500", rays: "#fff35c", filter: "saturate(1.7) contrast(1.2) brightness(1.08)" },
+  "Gamer neón": { color: "#39ff14", box: "#7b00ff", boxText: "#ffffff", frame: "#00f0ff", rays: "#ff00d4", filter: "saturate(1.9) contrast(1.25)" },
+  "Alerta": { color: "#ffffff", box: "#ffd400", boxText: "#111111", frame: "#ff1f1f", rays: "#ff3b30", filter: "saturate(1.4) contrast(1.35)" },
+  "Simple": { color: "#ffd62e", filter: "none" },
+};
+let target = { x: 960, y: 190 };
+let look = { rays: true, zoom: 1, tilt: -0.035 }, designs = [], picked = 0;
+const hex = (h, sat, light) => {
+  const a = sat * Math.min(light, 1 - light);
+  return "#" + [0, 8, 4].map(n => {
+    const k = (n + h / 30) % 12;
+    return Math.round(255 * (light - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, "0");
+  }).join("");
+};
+// Mira la imagen: color dominante y zonas con más detalle
+function analyze(img) {
+  const c = canvas(64, 36), g = c.getContext("2d", { willReadFrequently: true });
+  cover(g, img, 64, 36);
+  const d = g.getImageData(0, 0, 64, 36).data, hues = new Array(12).fill(0), cells = [];
+  const light = (x, y) => { const i = (y * 64 + x) * 4; return d[i] * 0.3 + d[i + 1] * 0.6 + d[i + 2] * 0.1; };
+  for (let i = 0; i < d.length; i += 4) {
+    const [r, gr, b] = [d[i], d[i + 1], d[i + 2]], max = Math.max(r, gr, b), diff = max - Math.min(r, gr, b);
+    if (diff < 30) continue;
+    const h = max === r ? ((gr - b) / diff + 6) % 6 : max === gr ? (b - r) / diff + 2 : (r - gr) / diff + 4;
+    hues[Math.floor(h * 2) % 12] += diff;
+  }
+  for (let cy = 0; cy < 6; cy++) for (let cx = 0; cx < 8; cx++) {
+    let score = 0;
+    for (let y = cy * 6; y < cy * 6 + 5; y++) for (let x = cx * 8; x < cx * 8 + 7; x++) score += Math.abs(light(x, y) - light(x + 1, y)) + Math.abs(light(x, y) - light(x, y + 1));
+    cells.push({ x: cx * 160 + 80, y: cy * 120 + 60, score });
+  }
+  const top = Math.max(...hues);
+  return { hue: top ? hues.indexOf(top) * 30 + 15 : Math.random() * 360, cells };
+}
+// Punto interesante que no quede tapado por el texto
+function focusPoint(cells, pos) {
+  const free = cells.filter(p => p.x > 150 && p.x < 1130 && (p.x < 430 || p.x > 850) && (pos === "Arriba" ? p.y > 450 && p.y < 600 : p.y > 130 && p.y < 280));
+  free.sort((a, b) => b.score - a.score);
+  const p = free[0] || { x: 960, y: pos === "Arriba" ? 530 : 190 };
+  return { x: p.x, y: p.y };
+}
+function videoStyle(hue) {
+  const accent = (hue + 180) % 360, second = (hue + 210) % 360;
+  STYLES["Colores del video"] = { color: hex(accent, 1, 0.6), box: hex(second, 0.95, 0.42), boxText: "#ffffff", frame: hex(accent, 1, 0.55), rays: hex(accent, 1, 0.7), filter: "saturate(1.6) contrast(1.2) brightness(1.06)" };
+}
+videoStyle(200);
+const mix = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+const pick = list => list[Math.floor(Math.random() * list.length)];
+function applyDesign(i) {
+  const d = designs[i];
+  picked = i; chosen = d.shot; look = { rays: d.rays, zoom: d.zoom, tilt: d.tilt };
+  videoStyle(d.hue); target = { ...d.target };
+  $("miniType").value = d.type; $("miniStyle").value = d.style; $("miniColor").value = STYLES[d.style].color;
+  $("miniPos").value = d.pos; $("miniAlign").value = d.align;
+  $("miniTag").value = d.tag; $("miniArrow").checked = d.arrow;
+  showShots(); paintMini();
+}
+function drawDesigns() {
+  const buttons = designs.map((d, i) => {
+    applyDesign(i);
+    const b = document.createElement("button"), c = canvas(320, 180);
+    c.getContext("2d").drawImage($("miniCanvas"), 0, 0, 320, 180);
+    c.style.cssText = "display:block;width:200px;max-width:100%";
+    b.setAttribute("aria-label", "Diseño " + (i + 1) + ": " + d.type); b.title = d.type; b.style.padding = "4px";
+    b.appendChild(c);
+    b.onclick = () => { applyDesign(i); markDesign(); };
+    return b;
+  });
+  $("miniDesigns").replaceChildren(...buttons);
+  applyDesign(0); markDesign();
+}
+const markDesign = () => [...$("miniDesigns").children].forEach((b, i) => b.setAttribute("aria-selected", i === picked));
+function makeDesigns() {
+  const types = ["Impacto", ...mix(Object.keys(TYPES))];
+  const styles = ["Colores del video", "Explosivo", "Gamer neón", "Alerta"];
+  const spots = [["Abajo", "Izquierda"], ["Abajo", "Derecha"], ["Arriba", "Izquierda"], ["Arriba", "Centro"], ["Abajo", "Centro"]];
+  const tags = ["¡MIRÁ!", "¡FÁCIL!", "TUTORIAL", "PASO A PASO", "TRUCO", ""];
+  const order = shots[0].seen ? [0, ...mix(shots.map((_, i) => i).slice(1))] : mix(shots.map((_, i) => i)), seen = shots.map(s => analyze(s.img)), offset = Math.floor(Math.random() * 4);
+  designs = types.map((type, i) => {
+    const shot = order[i % order.length], [pos, align] = type === "Impacto" ? pick(spots) : ["Abajo", "Izquierda"];
+    const detail = seen[shot].cells.reduce((a, b) => b.score > a.score ? b : a);
+    const art = (shots[shot].drawn || shots[shot].seen) && shots[shot].img.focus && shots[shot].img;
+    // en los dibujos se sabe dónde está el objeto principal
+    const known = art && (type === "Lupa" || (art.pointable && pos !== "Arriba" && art.focus.y < 300));
+    const target = known ? { ...art.focus } : type === "Lupa" ? { x: detail.x, y: detail.y } : focusPoint(seen[shot].cells, pos);
+    const design = { type, shot, pos, align, target, style: styles[(i + offset) % 4], tag: aiTag ?? pick(tags), hue: seen[shot].hue,
+      arrow: type === "Impacto" ? Math.random() < 0.8 : type === "Banda inferior" && Math.random() < 0.5,
+      rays: Math.random() < 0.65, zoom: pick([1, 1, 1.2, 1.4]), tilt: pick([-0.045, -0.025, 0, 0.035]) };
+    if (art && !known) design.arrow = false; // sin objeto que señalar, sin flecha
+    return design;
+  });
+  drawDesigns();
+}
+function titleLines(g, text, max, maxH = 330, maxLines = 3) {
+  let size = 170, lines;
+  const font = () => g.font = "900 " + size + "px Impact, 'Arial Black', system-ui, sans-serif";
+  for (;;) {
+    font();
+    lines = [""];
+    text.split(/\s+/).forEach(w => {
+      const next = (lines[lines.length - 1] + " " + w).trim();
+      if (g.measureText(next).width <= max || !lines[lines.length - 1]) lines[lines.length - 1] = next;
+      else lines.push(w);
+    });
+    if (size <= 40 || (lines.length <= maxLines && lines.length * size <= maxH && lines.every(l => g.measureText(l).width <= max))) break;
+    size -= 6;
+  }
+  return { size, lines: lines.slice(0, maxLines) };
+}
+function drawArrow(g, st) {
+  const { x, y } = target, dx = x > 640 ? -1 : 1;
+  const sx = x + dx * 330, sy = y + ($("miniPos").value === "Arriba" ? 70 : -50), angle = Math.atan2(y - sy, x - sx);
+  const stroke = (width, color) => { g.lineWidth = width; g.strokeStyle = color; g.stroke(); };
+  g.save(); g.lineJoin = g.lineCap = "round";
+  g.beginPath(); g.ellipse(x, y, 125, 105, -0.15, 0, Math.PI * 2);
+  stroke(30, "#fff"); stroke(16, "#ff1010");
+  g.translate(x - Math.cos(angle) * 145, y - Math.sin(angle) * 145); g.rotate(angle);
+  const len = Math.max(110, Math.hypot(x - sx, y - sy) - 145);
+  g.beginPath();
+  [[0, 0], [-95, -80], [-95, -34], [-len, -34], [-len, 34], [-95, 34], [-95, 80]].forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b));
+  g.closePath(); g.shadowColor = "#000b"; g.shadowBlur = 25;
+  stroke(22, "#fff"); g.shadowBlur = 0; g.fillStyle = "#ff1010"; g.fill();
+  g.restore();
+}
+const IMPACT = "900 PXpx Impact, 'Arial Black', system-ui, sans-serif";
+const font = px => IMPACT.replace("PX", Math.round(px));
+// Dibuja una de las imágenes del archivo dentro de un rectángulo
+function pic(g, n, x, y, w, h, filter, zoom = 1) {
+  const i = (chosen + n) % shots.length, z = zoom * (shots.length > n ? 1 : 1 + n * 0.45);
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.filter = filter;
+  g.translate(x + w / 2, y + h / 2); g.scale(z, z); g.translate(-w / 2, -h / 2);
+  cover(g, shots[i].img, w, h); g.restore();
+}
+function poly(g, points) {
+  g.beginPath(); points.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath();
+}
+// Título centrado en altura dentro de un área
+function words(g, text, st, { x, y, w, h, align = "Izquierda", box = true, color }) {
+  if (!text) return;
+  const { size, lines } = titleLines(g, text, w - 40, h / 1.14, w < 800 ? 5 : 3), step = size * 1.14;
+  const top = y + (h - lines.length * step) / 2;
+  g.save(); g.textBaseline = "middle"; g.lineJoin = "round";
+  lines.forEach((l, i) => {
+    const width = Math.min(w - 40, g.measureText(l).width), cy = top + i * step + step / 2;
+    const left = align === "Centro" ? x + (w - width) / 2 : align === "Derecha" ? x + w - width - 20 : x + 20;
+    const boxed = box && lines.length > 1 && i === lines.length - 1;
+    if (boxed) { g.fillStyle = st.box; g.fillRect(left - 18, cy - step / 2 + 3, width + 36, step - 3); }
+    else if (color !== "#111111") { g.lineWidth = size * 0.17; g.strokeStyle = "#000"; g.strokeText(l, left, cy, w - 40); }
+    g.fillStyle = boxed ? st.boxText : color || $("miniColor").value;
+    g.fillText(l, left, cy, w - 40);
+  });
+  g.restore();
+}
+function drawTag(g, st, x, y, angle = -0.08) {
+  const tag = $("miniTag").value.trim().toUpperCase();
+  if (!tag) return;
+  g.save(); g.font = font(58);
+  const w = Math.min(480, g.measureText(tag).width) + 60;
+  g.translate(Math.max(w / 2 + 40, Math.min(1240 - w / 2, x)), y); g.rotate(angle);
+  g.shadowColor = "#000b"; g.shadowBlur = 24; g.fillStyle = st.box; g.fillRect(-w / 2, -48, w, 96); g.shadowBlur = 0;
+  g.lineWidth = 8; g.strokeStyle = "#fff"; g.strokeRect(-w / 2, -48, w, 96);
+  g.fillStyle = st.boxText; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(tag, 0, 4, 480);
+  g.restore();
+}
+function shadeBottom(g, from) {
+  const d = g.createLinearGradient(0, from, 0, 720);
+  d.addColorStop(0, "#0000"); d.addColorStop(0.7, "#000d");
+  g.fillStyle = d; g.fillRect(0, from, 1280, 720 - from);
+}
+function backdrop(g, st) {
+  pic(g, 0, 0, 0, 1280, 720, "blur(14px) brightness(.55) saturate(1.6)", 1.1);
+  g.save(); g.globalAlpha = 0.22; g.fillStyle = st.rays; g.translate(640, 330);
+  for (let i = 0; i < 18; i++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 1500, i * Math.PI / 9, i * Math.PI / 9 + 0.15); g.fill(); }
+  g.restore();
+}
+const frame = (g, st) => { g.lineWidth = 24; g.strokeStyle = st.frame; g.strokeRect(12, 12, 1256, 696); };
+const TYPES = {
+  "Dos momentos"(g, st, text) {
+    pic(g, 0, 0, 0, 760, 720, st.filter);
+    g.save(); poly(g, [[720, 0], [1280, 0], [1280, 720], [560, 720]]); g.clip(); pic(g, 1, 560, 0, 720, 720, st.filter); g.restore();
+    poly(g, [[720, -20], [560, 740]]); g.lineWidth = 30; g.strokeStyle = "#fff"; g.stroke(); g.lineWidth = 14; g.strokeStyle = st.frame; g.stroke();
+    shadeBottom(g, 330); words(g, text, st, { x: 40, y: 430, w: 1200, h: 250, align: "Centro" });
+    drawTag(g, st, 0, 90); frame(g, st);
+  },
+  "Franja lateral"(g, st, text) {
+    pic(g, 0, 380, 0, 900, 720, st.filter);
+    poly(g, [[0, 0], [650, 0], [500, 720], [0, 720]]); g.fillStyle = st.box; g.fill();
+    poly(g, [[650, 0], [500, 720]]); g.lineWidth = 22; g.strokeStyle = st.frame; g.stroke();
+    words(g, text, st, { x: 30, y: 180, w: 510, h: 490, box: false, color: st.boxText });
+    drawTag(g, { ...st, box: "#111", boxText: "#fff" }, 0, 100);
+  },
+  "Banda inferior"(g, st, text) {
+    pic(g, 0, 0, 0, 1280, 500, st.filter);
+    g.fillStyle = st.box; g.fillRect(0, 490, 1280, 230); g.fillStyle = st.frame; g.fillRect(0, 478, 1280, 18);
+    words(g, text, st, { x: 30, y: 508, w: 1220, h: 196, align: "Centro", box: false, color: st.boxText });
+    drawTag(g, st, 0, 420, -0.04);
+  },
+  "Foto inclinada"(g, st, text) {
+    backdrop(g, st);
+    g.save(); g.translate(640, 260); g.rotate(-0.055);
+    g.shadowColor = "#000d"; g.shadowBlur = 45; g.fillStyle = "#fff"; g.fillRect(-396, -230, 792, 460); g.shadowBlur = 0;
+    pic(g, 0, -378, -212, 756, 424, st.filter); g.restore();
+    words(g, text, st, { x: 40, y: 490, w: 1200, h: 210, align: "Centro" });
+    drawTag(g, st, 1100, 110, 0.12); frame(g, st);
+  },
+  "Collage"(g, st, text) {
+    [[0, 0, 470, 380, 0], [470, 380, 900, 810, 1], [900, 810, 1280, 1280, 2]].forEach(([a, b, c, d, n]) => {
+      g.save(); poly(g, [[a, 0], [c, 0], [d, 720], [b, 720]]); g.clip(); pic(g, n, Math.min(a, b), 0, Math.max(c, d) - Math.min(a, b), 720, st.filter); g.restore();
+    });
+    [[470, 380], [900, 810]].forEach(([a, b]) => { poly(g, [[a, 0], [b, 720]]); g.lineWidth = 18; g.strokeStyle = "#fff"; g.stroke(); });
+    g.fillStyle = "#000b"; g.fillRect(0, 250, 1280, 230); g.fillStyle = st.frame; g.fillRect(0, 238, 1280, 12); g.fillRect(0, 480, 1280, 12);
+    words(g, text, st, { x: 30, y: 258, w: 1220, h: 214, align: "Centro" });
+    drawTag(g, st, 1100, 90, 0.08); frame(g, st);
+  },
+  "Lupa"(g, st, text) {
+    pic(g, 0, 0, 0, 1280, 720, "brightness(.45)");
+    const img = canvas(1280, 720); cover(img.getContext("2d"), shots[chosen].img, 1280, 720);
+    g.save(); g.beginPath(); g.arc(930, 350, 285, 0, Math.PI * 2); g.clip(); g.filter = st.filter;
+    g.translate(930, 350); g.scale(2.6, 2.6); g.drawImage(img, -target.x, -target.y); g.restore();
+    g.beginPath(); g.moveTo(1130, 550); g.lineTo(1250, 690); g.lineCap = "round"; g.lineWidth = 62; g.strokeStyle = "#222"; g.stroke();
+    g.beginPath(); g.arc(930, 350, 285, 0, Math.PI * 2); g.lineWidth = 34; g.strokeStyle = "#fff"; g.stroke(); g.lineWidth = 16; g.strokeStyle = st.frame; g.stroke();
+    words(g, text, st, { x: 35, y: 170, w: 580, h: 490 });
+    drawTag(g, st, 0, 95);
+  },
+  "Número gigante"(g, st, text) {
+    pic(g, 0, 0, 0, 1280, 720, st.filter);
+    const d = g.createLinearGradient(0, 0, 1280, 0); d.addColorStop(0, "#000e"); d.addColorStop(1, "#0005");
+    g.fillStyle = d; g.fillRect(0, 0, 1280, 720);
+    const n = $("miniNum").value.trim() || "1";
+    g.save(); g.font = font(520); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+    g.lineWidth = 55; g.strokeStyle = "#fff"; g.strokeText(n, 260, 390, 420); g.lineWidth = 26; g.strokeStyle = "#000"; g.strokeText(n, 260, 390, 420);
+    g.fillStyle = st.box; g.fillText(n, 260, 390, 420); g.restore();
+    words(g, text, st, { x: 510, y: 130, w: 730, h: 460 });
+    drawTag(g, st, 260, 90); frame(g, st);
+  },
+  "Pregunta"(g, st, text) {
+    pic(g, 0, 0, 0, 1280, 720, st.filter, 1.15); shadeBottom(g, 320);
+    g.save(); g.translate(1040, 255); g.rotate(0.2); g.font = font(470); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+    g.shadowColor = "#000c"; g.shadowBlur = 35; g.lineWidth = 48; g.strokeStyle = "#000"; g.strokeText("?", 0, 0); g.shadowBlur = 0;
+    g.fillStyle = st.frame; g.fillText("?", 0, 0); g.restore();
+    words(g, text, st, { x: 35, y: 420, w: 1210, h: 270 });
+    drawTag(g, st, 0, 90); frame(g, st);
+  },
+  "Cine"(g, st, text) {
+    g.fillStyle = "#000"; g.fillRect(0, 0, 1280, 720);
+    pic(g, 0, 0, 85, 1280, 550, "contrast(1.3) saturate(1.25) brightness(.92)");
+    const d = g.createRadialGradient(640, 360, 250, 640, 360, 780); d.addColorStop(0, "#0000"); d.addColorStop(1, "#000d");
+    g.fillStyle = d; g.fillRect(0, 85, 1280, 550);
+    words(g, text, st, { x: 60, y: 400, w: 1160, h: 225, align: "Centro", box: false });
+    const tag = $("miniTag").value.trim().toUpperCase();
+    g.font = "600 34px Georgia, serif"; g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(tag.split("").join(" "), 640, 44, 1200); g.textAlign = "start";
+  },
+};
+function paintMini() {
+  const shot = shots[chosen];
+  if (!shot) return;
+  const c = $("miniCanvas"), g = c.getContext("2d"), text = $("miniTitle").value.trim().toUpperCase();
+  const chosenStyle = STYLES[$("miniStyle").value];
+  // los dibujos ya vienen con color: no se vuelven a saturar
+  const st = shot.drawn ? { ...chosenStyle, filter: "none" } : chosenStyle, loud = !!st.box, place = $("miniPos").value;
+  const type = $("miniType").value;
+  $("miniNumBox").hidden = type !== "Número gigante";
+  g.fillStyle = "#000"; g.fillRect(0, 0, 1280, 720);
+  if (TYPES[type]) {
+    TYPES[type](g, { box: "#111111", boxText: "#ffffff", frame: "#ffd62e", rays: "#ffffff", ...st }, text);
+    if ($("miniArrow").checked && type !== "Lupa") drawArrow(g, st);
+    return;
+  }
+  g.save(); g.filter = st.filter;
+  g.translate(target.x, target.y); g.scale(look.zoom, look.zoom); g.translate(-target.x, -target.y);
+  cover(g, shot.img, 1280, 720); g.restore();
+  if (loud) {
+    // rayos que salen del punto marcado y bordes oscurecidos
+    g.save(); g.globalAlpha = look.rays ? 0.2 : 0; g.fillStyle = st.rays; g.translate(target.x, target.y);
+    for (let i = 0; i < 18; i++) {
+      g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 1700, i * Math.PI / 9, i * Math.PI / 9 + 0.13); g.fill();
+    }
+    g.restore();
+    const dark = g.createRadialGradient(target.x, target.y, 220, 640, 360, 900);
+    dark.addColorStop(0, "#0000"); dark.addColorStop(1, "#000c");
+    g.fillStyle = dark; g.fillRect(0, 0, 1280, 720);
+  }
+  if (text) {
+    const { size, lines } = titleLines(g, text, 1130), step = size * 1.14, total = lines.length * step;
+    const top = place === "Arriba" ? 55 : place === "Centro" ? (720 - total) / 2 : 665 - total;
+    const shade = g.createLinearGradient(0, top - 80, 0, top + total + 50);
+    shade.addColorStop(0, "#0000"); shade.addColorStop(0.3, "#000a"); shade.addColorStop(0.8, "#000a"); shade.addColorStop(1, "#0000");
+    g.fillStyle = shade; g.fillRect(0, top - 80, 1280, total + 130);
+    g.save(); g.textBaseline = "middle"; g.lineJoin = "round";
+    if (loud) { g.translate(640, top + total / 2); g.rotate(look.tilt); g.translate(-640, -(top + total / 2)); }
+    const align = $("miniAlign").value;
+    lines.forEach((l, i) => {
+      const y = top + i * step + step / 2, w = Math.min(1130, g.measureText(l).width);
+      const boxed = loud && lines.length > 1 && i === lines.length - 1;
+      const x = align === "Derecha" ? 1210 - w : align === "Centro" ? 640 - w / 2 : 70;
+      if (boxed) {
+        g.fillStyle = st.box; g.shadowColor = "#000c"; g.shadowBlur = 30;
+        g.fillRect(x - 22, y - step / 2 + 4, w + 46, step - 4); g.shadowBlur = 0;
+      } else {
+        if (loud) { g.fillStyle = "#000"; g.fillText(l, x + 12, y + 14, 1130); }
+        g.lineWidth = loud ? size * 0.17 : 12; g.strokeStyle = "#000"; g.strokeText(l, x, y, 1130);
+      }
+      g.fillStyle = boxed ? st.boxText : i === 0 && lines.length > 1 && loud ? "#ffffff" : $("miniColor").value;
+      g.fillText(l, x, y, 1130);
+    });
+    g.restore();
+  }
+  const tag = $("miniTag").value.trim().toUpperCase();
+  if (loud && tag) {
+    g.save(); g.font = "900 62px Impact, 'Arial Black', system-ui, sans-serif";
+    const w = Math.min(520, g.measureText(tag).width) + 70;
+    // el cartelito va del lado contrario al texto y a la marca
+    g.translate(target.x > 640 ? 55 + w / 2 : 1225 - w / 2, place === "Arriba" ? 620 : 90); g.rotate(target.x > 640 ? -0.09 : 0.09);
+    g.shadowColor = "#000b"; g.shadowBlur = 24; g.fillStyle = st.box; g.fillRect(-w / 2, -52, w, 104); g.shadowBlur = 0;
+    g.lineWidth = 8; g.strokeStyle = "#fff"; g.strokeRect(-w / 2, -52, w, 104);
+    g.fillStyle = st.boxText; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(tag, 0, 4, 520);
+    g.restore();
+  }
+  if ($("miniArrow").checked) drawArrow(g, st);
+  if (loud) { g.lineWidth = 24; g.strokeStyle = st.frame; g.strokeRect(12, 12, 1256, 696); }
+}
+function showShots() {
+  $("miniShots").replaceChildren(...shots.map((s, i) => {
+    const b = document.createElement("button"), c = canvas(160, 90);
+    cover(c.getContext("2d"), s.img, 160, 90);
+    c.style.display = "block";
+    b.setAttribute("aria-selected", i === chosen);
+    b.setAttribute("aria-label", "Imagen " + (i + 1));
+    b.style.padding = "4px";
+    b.appendChild(c);
+    b.onclick = () => { chosen = i; showShots(); paintMini(); };
+    return b;
+  }));
+}
+// ---------- Imágenes dibujadas a partir del título (sin archivo) ----------
+const THEMES = {
+  monedas: /moneda|coin|dinero|plata|oro|robux|tesoro|premio/,
+  juego: /roblox|minecraft|juego|game|obby|bloque|nivel|mapa/,
+  codigo: /script|codigo|program|lua|python|boton|studio|web|app/,
+  correr: /corr|carrera|veloc|rapido|run|sprint/,
+  espacio: /espacio|alien|planeta|estrella|galaxia|cohete|luna/,
+  musica: /music|cancion|guitarra|piano|baile|sonido/,
+  pelota: /futbol|pelota|gol|deporte|basquet/,
+  comida: /cocin|receta|torta|comida|pizza|postre/,
+  ciudad: /ciudad|casa|city|brookhaven|calle|barrio|hospital|escuela/,
+};
+const between = (a, b) => a + Math.random() * (b - a);
+const tone = (h, light, sat = 0.95) => hex((h + 360) % 360, sat, light);
+const lin = (g, x1, y1, x2, y2, colors) => {
+  const v = g.createLinearGradient(x1, y1, x2, y2);
+  colors.forEach((c, i) => v.addColorStop(i / (colors.length - 1), c)); return v;
+};
+const rad = (g, x, y, r, colors) => {
+  const v = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r * 1.1);
+  colors.forEach((c, i) => v.addColorStop(i / (colors.length - 1), c)); return v;
+};
+const oval = (g, x, y, w, h, fill, line = 0, angle = 0) => {
+  g.beginPath(); g.ellipse(x, y, w, h, angle, 0, Math.PI * 2); g.fillStyle = fill; g.fill();
+  if (line) { g.lineWidth = line; g.strokeStyle = "#1a1030"; g.stroke(); }
+};
+function round(g, x, y, w, h, r, fill, line = 0) {
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  g.fillStyle = fill; g.fill();
+  if (line) { g.lineWidth = line; g.strokeStyle = "#1a1030"; g.stroke(); }
+}
+function sparkle(g, x, y, r, color = "#fff") {
+  g.save(); g.translate(x, y); g.shadowColor = color; g.shadowBlur = r; g.fillStyle = color; g.beginPath(); g.moveTo(0, -r);
+  [[r, 0], [0, r], [-r, 0], [0, -r]].forEach(([a, b]) => g.quadraticCurveTo(0, 0, a, b));
+  g.fill(); g.restore();
+}
+function star(g, x, y, r, fill, line = 0) {
+  poly(g, Array.from({ length: 10 }, (_, i) => {
+    const a = i * Math.PI / 5 - Math.PI / 2, d = i % 2 ? r * 0.48 : r;
+    return [x + Math.cos(a) * d, y + Math.sin(a) * d];
+  }));
+  g.lineJoin = "round"; if (line) { g.lineWidth = line; g.strokeStyle = "#1a1030"; g.stroke(); } g.fillStyle = fill; g.fill();
+}
+function coin(g, x, y, r) {
+  g.save(); g.translate(x, y); g.rotate(between(-0.6, 0.6));
+  const k = between(0.6, 1);
+  g.shadowColor = "#ffdf3a"; g.shadowBlur = r * 0.8; oval(g, r * 0.2, r * 0.06, r * k, r, "#a85b00", 6); g.shadowBlur = 0;
+  oval(g, 0, 0, r * k, r, lin(g, -r, -r, r, r, ["#fffbd0", "#ffd21f", "#f08a00"]), 6);
+  oval(g, 0, 0, r * k * 0.72, r * 0.72, lin(g, r, r, -r, -r, ["#fff08a", "#ffc107", "#d97800"]));
+  g.scale(k, 1); star(g, 0, 0, r * 0.48, lin(g, 0, -r / 2, 0, r / 2, ["#ffffff", "#ffe566"]));
+  g.restore(); sparkle(g, x - r * 0.45, y - r * 0.55, r * 0.42);
+}
+function cube(g, x, y, s, hue) {
+  g.save(); g.translate(x, y); g.rotate(between(-0.25, 0.25)); g.lineJoin = "round";
+  const d = s * 0.38;
+  const face = (pts, fill) => { poly(g, pts); g.fillStyle = fill; g.fill(); g.lineWidth = 6; g.strokeStyle = "#1a1030"; g.stroke(); };
+  g.shadowColor = tone(hue, 0.6); g.shadowBlur = 35;
+  face([[0, 0], [s, 0], [s, s], [0, s]], lin(g, 0, 0, s, s, [tone(hue, 0.68), tone(hue + 25, 0.42)])); g.shadowBlur = 0;
+  face([[0, 0], [d, -d], [s + d, -d], [s, 0]], lin(g, 0, -d, s, 0, [tone(hue, 0.9), tone(hue, 0.68)]));
+  face([[s, 0], [s + d, -d], [s + d, s - d], [s, s]], lin(g, s, 0, s + d, s, [tone(hue + 25, 0.38), tone(hue + 40, 0.2)]));
+  round(g, s * 0.12, s * 0.1, s * 0.5, s * 0.14, s * 0.07, "#ffffff90"); g.restore();
+}
+function limb(g, pts, width, color) {
+  g.lineCap = g.lineJoin = "round";
+  const path = () => { g.beginPath(); g.moveTo(...pts[0]); g.quadraticCurveTo(...pts[1], ...pts[2]); };
+  path(); g.lineWidth = width + 14; g.strokeStyle = "#1a1030"; g.stroke();
+  path(); g.lineWidth = width; g.strokeStyle = color; g.stroke();
+  g.save(); g.translate(-width * 0.16, -width * 0.16); path(); g.lineWidth = width * 0.22; g.strokeStyle = "#ffffff55"; g.stroke(); g.restore();
+}
+// Personaje original, redondeado, con cara de sorpresa
+function heroArt(g, hue, running, look) {
+  const skin = ["#ffe1c2", "#f7bd8f", "#d98c5f"], shirt = tone(hue, 0.55), cap = tone(hue + 170, 0.52);
+  limb(g, running ? [[-35, 95], [-150, 110], [-165, 225]] : [[-38, 95], [-62, 165], [-65, 235]], 58, "#3b4a9a");
+  limb(g, running ? [[35, 95], [130, 100], [110, 220]] : [[38, 95], [62, 165], [68, 235]], 58, "#4b5fc4");
+  (running ? [[-175, 238], [122, 235]] : [[-78, 248], [82, 248]]).forEach(([x, y]) => { oval(g, x, y, 58, 32, rad(g, x, y, 58, ["#ffffff", cap, "#1a1030"]), 7); });
+  const up = look > 0 ? -1 : 1;
+  limb(g, [[-80, -45], [-175, running ? -90 : 30], [running ? -190 : -155, running ? 15 : 95]], 46, shirt);
+  limb(g, [[80, -45], [185, -35], [up < 0 ? 190 : 170, -165]], 46, shirt);
+  [[running ? -193 : -155, running ? 30 : 108], [up < 0 ? 192 : 172, -185]].forEach(([x, y]) => oval(g, x, y, 34, 34, rad(g, x, y, 34, skin), 7));
+  round(g, -92, -75, 184, 195, 70, rad(g, 0, 20, 130, [tone(hue, 0.78), shirt, tone(hue + 20, 0.3)]), 8);
+  g.shadowColor = "#fff"; g.shadowBlur = 20; star(g, 0, 28, 45, "#fff", 6); g.shadowBlur = 0;
+  [-142, 142].forEach(x => oval(g, x, -180, 30, 40, rad(g, x, -180, 40, skin), 7));
+  oval(g, 0, -192, 148, 136, rad(g, 0, -192, 148, skin), 8);
+  [-98, 98].forEach(x => oval(g, x, -140, 28, 18, "#ff5c7a66"));
+  [-55, 55].forEach(x => {
+    oval(g, x, -200, 42, 52, "#fff", 7);
+    oval(g, x + look * 9, -194, 27, 34, rad(g, x, -194, 34, [tone(hue + 190, 0.65), tone(hue + 220, 0.35), "#0b0820"]));
+    oval(g, x + look * 10, -192, 14, 19, "#0b0820");
+    oval(g, x + look * 9 - 10, -209, 10, 12, "#fff"); oval(g, x + look * 9 + 10, -180, 5, 5, "#fff");
+    g.beginPath(); g.moveTo(x - 36, -272 + (x < 0 ? 8 : -4)); g.quadraticCurveTo(x, -298, x + 36, -272 + (x < 0 ? -4 : 8)); g.lineWidth = 14; g.strokeStyle = "#4a2a1a"; g.stroke();
+  });
+  oval(g, 0, -105, 45, 38, "#591126", 7);
+  oval(g, 0, -86, 29, 15, "#ff6b81"); round(g, -26, -141, 52, 15, 6, "#fff");
+  g.beginPath(); g.ellipse(0, -278, 143, 92, 0, Math.PI, Math.PI * 2); g.quadraticCurveTo(0, -250, -143, -278);
+  g.fillStyle = lin(g, -100, -370, 100, -260, [tone(hue + 170, 0.8), cap, tone(hue + 190, 0.28)]); g.fill(); g.lineWidth = 8; g.strokeStyle = "#1a1030"; g.stroke();
+  oval(g, look * 105, -272, 95, 24, lin(g, 0, -296, 0, -248, [cap, tone(hue + 190, 0.28)]), 7, look * 0.1);
+  oval(g, -55, -332, 42, 14, "#ffffff80", 0, -0.45);
+}
+// Dibuja el personaje como una figurita, con borde blanco y resplandor
+function hero(g, x, y, k, hue, running) {
+  const art = canvas(1280, 720), a = art.getContext("2d");
+  a.translate(x, y); a.scale(k, k); if (running) a.rotate(0.15);
+  heroArt(a, hue, running, x > 640 ? -1 : 1);
+  const edge = canvas(1280, 720), e = edge.getContext("2d");
+  for (let i = 0; i < 20; i++) e.drawImage(art, Math.cos(i * Math.PI / 10) * 13, Math.sin(i * Math.PI / 10) * 13);
+  e.globalCompositeOperation = "source-in"; e.fillStyle = "#fff"; e.fillRect(0, 0, 1280, 720);
+  g.save(); g.shadowColor = tone(hue + 60, 0.65); g.shadowBlur = 55; g.drawImage(edge, 0, 0);
+  g.shadowColor = "#000a"; g.shadowBlur = 25; g.shadowOffsetY = 16; g.drawImage(edge, 0, 0); g.restore();
+  g.drawImage(art, 0, 0);
+}
+function codeWindow(g, x, y, w, h) {
+  g.save(); g.translate(x + w / 2, y + h / 2); g.transform(1, between(-0.1, 0.1), between(-0.06, 0.06), 1, 0, 0); g.translate(-w / 2, -h / 2);
+  g.shadowColor = "#00e5ff"; g.shadowBlur = 55; round(g, 0, 0, w, h, 30, lin(g, 0, 0, w, h, ["#2b2f6b", "#0d0f24"]), 8); g.shadowBlur = 0;
+  g.lineWidth = 4; g.strokeStyle = "#7ff6ff"; g.stroke();
+  ["#ff5f56", "#ffbd2e", "#27c93f"].forEach((c, i) => oval(g, 38 + i * 36, 32, 12, 12, c));
+  for (let row = 0; row * 40 + 100 < h; row++) {
+    let at = 32 + (row % 3) * 34;
+    while (at < w - 130) { const len = between(35, 100), c = pick(["#7ee787", "#79c0ff", "#ff7b72", "#d2a8ff", "#ffd866"]); g.shadowColor = c; g.shadowBlur = 12; round(g, at, 70 + row * 40, len, 17, 8, c); at += len + 18; }
+  }
+  g.restore();
+}
+function planet(g, x, y, r, hue) {
+  g.save(); g.shadowColor = tone(hue, 0.65); g.shadowBlur = 50; oval(g, x, y, r, r, rad(g, x, y, r, [tone(hue, 0.85), tone(hue + 20, 0.52), tone(hue + 60, 0.15)])); g.restore();
+  g.beginPath(); g.ellipse(x, y, r * 1.7, r * 0.42, -0.32, -0.25, Math.PI + 0.25); g.lineWidth = r * 0.17; g.strokeStyle = tone(hue + 150, 0.75); g.stroke();
+}
+function drawScene(text) {
+  const plain = text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const has = Object.fromEntries(Object.entries(THEMES).map(([k, r]) => [k, r.test(plain)]));
+  const c = canvas(1280, 720), g = c.getContext("2d");
+  const hue = has.espacio ? between(220, 310) : pick([200, 225, 265, 300, 335, 10, 25]) + between(-10, 10);
+  const side = Math.random() < 0.7 ? 1 : -1, heroX = 640 + side * between(260, 340), other = 640 - side * 310;
+  // cielo con estallido de luz detrás del personaje
+  const sky = g.createRadialGradient(heroX, 300, 40, heroX, 300, 1100);
+  [[0, tone(hue + 130, 0.82)], [0.22, tone(hue + 55, 0.58)], [0.6, tone(hue, 0.4)], [1, tone(hue - 35, 0.12)]].forEach(([at, col]) => sky.addColorStop(at, col));
+  g.fillStyle = sky; g.fillRect(0, 0, 1280, 720);
+  g.save(); g.translate(heroX, 300); g.rotate(between(0, 1));
+  for (let i = 0; i < 16; i++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 1600, i * Math.PI / 8, i * Math.PI / 8 + between(0.08, 0.2)); g.fillStyle = "#ffffff1c"; g.fill(); }
+  g.restore();
+  for (let i = 0; i < 45; i++) { const r = between(5, 38); oval(g, between(0, 1280), between(0, 560), r, r, "#ffffff" + pick(["10", "18", "26"])); }
+  if (has.espacio) {
+    for (let i = 0; i < 130; i++) oval(g, between(0, 1280), between(0, 600), between(1, 3), between(1, 3), "#fff");
+    for (let i = 0; i < 3; i++) planet(g, 150 + i * 440 + between(-90, 90), between(90, 300), between(38, 85), hue + 90 + i * 100);
+  }
+  if (has.ciudad) for (let layer = 0; layer < 2; layer++) for (let x = -40 + layer * 60; x < 1280; x += between(110, 175)) {
+    const h = between(150, 300) + layer * 80, w = between(90, 130);
+    round(g, x, 620 - h, w, h + 40, 18, lin(g, x, 0, x + w, 0, [tone(hue + 20, 0.2 + layer * 0.12, 0.7), tone(hue - 20, 0.08 + layer * 0.07, 0.7)]), layer * 5);
+    if (layer) for (let wy = 645 - h; wy < 560; wy += 52) for (let wx = x + 15; wx < x + w - 25; wx += 36) if (Math.random() < 0.6) { g.shadowColor = "#ffd84d"; g.shadowBlur = 14; round(g, wx, wy, 18, 26, 6, "#ffe98a"); g.shadowBlur = 0; }
+  }
+  // suelo
+  const hill = (base, amp, colors) => {
+    const phase = between(0, 6); g.beginPath(); g.moveTo(-20, 740);
+    for (let x = -20; x <= 1300; x += 20) g.lineTo(x, base + Math.sin(x / 190 + phase) * amp);
+    g.lineTo(1300, 740); g.closePath(); g.fillStyle = lin(g, 0, base - amp, 0, 720, colors); g.fill(); g.lineWidth = 7; g.strokeStyle = "#ffffff70"; g.stroke();
+  };
+  if (has.espacio) { g.save(); g.shadowColor = tone(hue + 160, 0.7); g.shadowBlur = 60; oval(g, 640, 1380, 900, 800, lin(g, 0, 580, 0, 760, [tone(hue + 160, 0.65), tone(hue + 190, 0.2)])); g.restore(); }
+  else if (has.pelota) {
+    g.fillStyle = "#1d8f3c"; g.fillRect(0, 520, 1280, 200);
+    for (let i = -8; i < 9; i += 2) { poly(g, [[640 + i * 75, 520], [640 + (i + 1) * 75, 520], [640 + (i + 1) * 230, 720], [640 + i * 230, 720]]); g.fillStyle = "#43c85a"; g.fill(); }
+  } else { hill(520, 45, [tone(150, 0.45, 0.7), tone(170, 0.2, 0.7)]); hill(610, 28, [tone(105, 0.6, 0.85), tone(140, 0.22, 0.85)]); }
+  if (has.juego) for (let i = 0; i < 6; i++) { const s = between(45, 95), x = i % 2 ? between(30, 480) : between(700, 1150); g.save(); g.filter = s < 62 ? "blur(3px)" : "none"; cube(g, x, between(110, 480), s, hue + 60 * i); g.restore(); }
+  if (has.codigo) codeWindow(g, side > 0 ? between(60, 130) : between(690, 760), between(80, 140), between(400, 460), between(270, 330));
+  if (has.correr) for (let i = 0; i < 22; i++) { const y = between(150, 640), len = between(120, 420), x = between(-80, 1200); round(g, x, y, len, between(5, 13), 6, lin(g, x, 0, x + len, 0, ["#ffffff00", "#ffffffdd"])); }
+  if (has.musica) for (let i = 0; i < 14; i++) { g.save(); g.translate(between(40, 1190), between(100, 520)); g.rotate(between(-0.4, 0.4)); const col = tone(hue + i * 47, 0.68), n = pick(["♪", "♫", "♬"]); g.font = "900 " + between(60, 175) + "px serif"; g.shadowColor = col; g.shadowBlur = 30; g.strokeStyle = "#fff"; g.lineWidth = 11; g.strokeText(n, 0, 0); g.shadowBlur = 0; g.fillStyle = col; g.fillText(n, 0, 0); g.restore(); }
+  if (has.comida) {
+    g.save(); g.translate(other, 390); g.rotate(between(-0.2, 0.2)); g.shadowColor = "#ffb02e"; g.shadowBlur = 60;
+    oval(g, 0, 0, 215, 170, rad(g, 0, 0, 215, ["#ffd089", "#d98a2b", "#8a4a12"]), 8); g.shadowBlur = 0;
+    oval(g, 0, -6, 180, 138, rad(g, 0, 0, 180, ["#fff3a0", "#ffc928", "#f08c10"]));
+    for (let i = 0; i < 11; i++) { const a = i * 2.4, d = Math.sqrt((i + 0.5) / 11) * 0.78, x = Math.cos(a) * d * 180, y = Math.sin(a) * d * 138; oval(g, x, y, 28, 22, rad(g, x, y, 28, ["#ff7a5c", "#d61f1f", "#7a0b0b"]), 4); }
+    g.restore();
+    for (let i = 0; i < 3; i++) limb(g, [[other - 90 + i * 90, 200], [other - 130 + i * 90, 140], [other - 80 + i * 90, 85]], 10, "#ffffffcc");
+  }
+  if (!Object.values(has).some(Boolean)) for (let i = 0; i < 15; i++) { const x = between(0, 1280), y = between(40, 540), r = between(28, 80), h = hue + i * 40; pick([() => { g.save(); g.shadowColor = tone(h, 0.65); g.shadowBlur = 40; star(g, x, y, r, rad(g, x, y, r, ["#fff", tone(h, 0.6), tone(h + 30, 0.35)]), 7); g.restore(); }, () => planet(g, x, y, r * 0.7, h), () => cube(g, x, y, r, h)])(); }
+  // monedas: las lejanas quedan desenfocadas, detrás del personaje
+  if (has.monedas) for (let i = 0; i < 18; i++) { const r = between(18, 55); g.save(); g.filter = r < 30 ? "blur(3px)" : "none"; coin(g, between(40, 1240), between(50, 580), r); g.restore(); }
+  oval(g, heroX, 665, 190, 34, "#00000055");
+  hero(g, heroX, 420, between(0.98, 1.1), hue + between(130, 230), has.correr);
+  // objeto principal, para la lupa y la flecha; si no hay, la cara del personaje
+  c.focus = { x: heroX, y: 235 }; c.pointable = false;
+  const mark = (x, y) => { c.focus = { x, y }; c.pointable = true; };
+  if (has.comida) mark(other, 385);
+  if (has.codigo) mark(side > 0 ? 330 : 950, 260);
+  if (has.pelota) { const x = heroX - side * 250, y = 540; mark(x, y); g.save(); g.shadowColor = "#fff"; g.shadowBlur = 40; oval(g, x, y, 95, 95, rad(g, x, y, 95, ["#ffffff", "#e8ecf5", "#7b849c"]), 8); g.restore(); star(g, x, y, 40, "#1a1030"); for (let i = 0; i < 5; i++) { const a = i * Math.PI * 0.4 + 0.3; oval(g, x + Math.cos(a) * 71, y + Math.sin(a) * 71, 18, 14, "#1a1030", 0, a); } }
+  if (has.monedas) { const y = between(210, 270); mark(heroX - side * 245, y); coin(g, heroX - side * 245, y, 112); coin(g, heroX - side * 480, between(430, 520), 66); }
+  for (let i = 0; i < 20; i++) {
+    const x = between(30, 1250), y = between(30, 600);
+    if (Math.abs(x - heroX) < 190) continue; // sin brillos sobre el personaje
+    sparkle(g, x, y, between(9, 27), pick(["#ffffff", "#fff59d", "#a7f3ff"]));
+  }
+  const edge = g.createRadialGradient(640, 330, 380, 640, 360, 840); edge.addColorStop(0, "#0000"); edge.addColorStop(1, "#14003099");
+  g.fillStyle = edge; g.fillRect(0, 0, 1280, 720);
+  return c;
+}
+function drawFromIdea() {
+  const idea = $("miniIdea").value.trim();
+  if (!idea) { $("miniMsg").textContent = "Escribí de qué trata el video."; $("miniIdea").focus(); return; }
+  job++; drawnIdea = idea; resetHear();
+  shots = Array.from({ length: 6 }, () => ({ img: drawScene(idea), drawn: true }));
+  $("miniTitle").value = idea; $("miniFile").value = "";
+  $("miniWork").hidden = false; makeDesigns();
+  $("miniMsg").textContent = "Dibujé 6 escenas según las palabras del título. Son dibujos hechos por el script, no fotos.";
+}
+let drawnIdea = "";
+// ---------- Escuchar: transcripción de voz con Whisper, dentro del navegador ----------
+const SPEECH_LIB = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js";
+// Carga el modelo una vez y transcribe un tramo. Sirve dentro de un worker o en la página
+async function runSpeech(lib, state, data, onModel) {
+  try {
+    if (!state.asr || state.model !== data.model) {
+      const { pipeline } = await import(lib);
+      const files = {};
+      state.model = data.model;
+      state.asr = pipeline("automatic-speech-recognition", "onnx-community/whisper-" + data.model, { dtype: "q8", device: "wasm",
+        progress_callback: p => {
+          if (p.status !== "progress") return;
+          files[p.file] = [p.loaded, p.total];
+          onModel(Math.round(Object.values(files).reduce((n, f) => n + f[0], 0) / 1048576));
+        } });
+    }
+    const run = await state.asr;
+    const out = await run(data.audio, { language: data.language, task: "transcribe", return_timestamps: true });
+    return out.chunks || [];
+  } catch (e) { state.asr = undefined; throw e; }
+}
+const SPEECH_WORKER = `
+const runSpeech = ${runSpeech};
+const state = {};
+onmessage = async ({ data }) => {
+  try {
+    const chunks = await runSpeech("${SPEECH_LIB}", state, data, mb => postMessage({ type: "model", mb }));
+    postMessage({ type: "done", id: data.id, chunks });
+  } catch (e) { postMessage({ type: "error", id: data.id, message: String(e && e.message || e) }); }
+};`;
+let speech = null, speechId = 0, noWorker = false, speechQueue = Promise.resolve();
+const mainState = {};
+function inWorker(data, onModel) {
+  if (!speech) speech = new Worker(URL.createObjectURL(new Blob([SPEECH_WORKER], { type: "text/javascript" })), { type: "module" });
+  return new Promise((ok, no) => {
+    const fail = why => { speech?.terminate(); speech = null; no(new Error(why)); };
+    speech.onerror = e => fail(e.message || "worker bloqueado");
+    speech.onmessage = ({ data: m }) => {
+      if (m.type === "model") onModel(m.mb);
+      else if (m.id !== data.id) return;
+      else if (m.type === "done") ok(m.chunks);
+      else fail(m.message);
+    };
+    speech.postMessage(data);
+  });
+}
+async function askSpeech(audio, language, model, onModel) {
+  const data = { id: ++speechId, audio, language, model };
+  if (!noWorker) {
+    try { return await inWorker(data, onModel); }
+    catch { noWorker = true; } // por ejemplo al abrir el index.html suelto
+  }
+  try { return await runSpeech(SPEECH_LIB, mainState, data, onModel); }
+  catch (e) { throw new Error("no pude cargar el reconocimiento de voz. Revisá la conexión; algunas vistas previas bloquean la descarga (" + String(e.message || e).slice(0, 120) + ")."); }
+}
+async function mono16k(buf) {
+  const ctx = new OfflineAudioContext(1, Math.max(1, Math.ceil(buf.duration * 16000)), 16000), src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination); src.start();
+  return (await ctx.startRendering()).getChannelData(0);
+}
+const energy = (a, from, to) => { let sum = 0, n = 0; for (let i = from; i < to; i += 8, n++) sum += a[i] * a[i]; return n ? Math.sqrt(sum / n) : 0; };
+// Corta en tramos de hasta 29 s, buscando una pausa para no partir palabras
+function pieces(a) {
+  const list = [], MAX = 29 * 16000;
+  for (let at = 0; at < a.length;) {
+    let end = Math.min(a.length, at + MAX);
+    if (end < a.length) {
+      let quiet = Infinity, cut = end;
+      for (let t = end - 6 * 16000; t < end; t += 3200) { const e = energy(a, t, t + 3200); if (e < quiet) { quiet = e; cut = t + 1600; } }
+      end = cut;
+    }
+    list.push([at, end]); at = end;
+  }
+  return list;
+}
+const MAX_MINUTES = 30;
+function transcribe(file, language, status, alive = () => true, model = "base") {
+  const job = async () => {
+    status("Sacando el audio…");
+    const buf = await audioBuffer(file);
+    if (!buf) throw new Error("no pude leer el audio: puede que el archivo no tenga sonido, pese más de 500 MB o use un formato que este navegador no lee.");
+    const all = await mono16k(buf), audio = all.subarray(0, MAX_MINUTES * 60 * 16000), parts = pieces(audio), out = [];
+    for (const [i, [a, b]] of parts.entries()) {
+      if (!alive()) return null;
+      if (energy(audio, a, b) < 0.003) continue; // silencio: no inventar texto
+      const label = "Escuchando: tramo " + (i + 1) + " de " + parts.length + "…";
+      status(label);
+      const chunks = await askSpeech(audio.slice(a, b), language, model, mb => status("Descargando el reconocimiento de voz (solo la primera vez): " + mb + " MB"));
+      status(label);
+      chunks.forEach(c => {
+        const text = c.text.trim(), from = a / 16000 + (c.timestamp[0] || 0), to = a / 16000 + (c.timestamp[1] ?? (b - a) / 16000);
+        if (text && !/^[\[(♪].*[\])♪]$/.test(text)) out.push({ from, to: Math.max(to, from + 0.5), text });
+      });
+    }
+    return { lines: out, cut: all.length > audio.length };
+  };
+  return speechQueue = speechQueue.catch(() => {}).then(job);
+}
+const srtTime = t => new Date(Math.round(t * 1000)).toISOString().slice(11, 23).replace(".", ",");
+const toSrt = lines => lines.map((l, i) => (i + 1) + "\n" + srtTime(l.from) + " --> " + srtTime(l.to) + "\n" + l.text + "\n").join("\n");
+// Propone títulos con frases que se dicen en el video
+function titleIdeas(text) {
+  const clue = /c[oó]mo|aprend|hoy|tutorial|truco|crear|hacer|mejor|how to|today|make/i;
+  const clean = t => {
+    t = t.replace(/^[¡¿\s]+|[.!?…\s]+$/g, "")
+      .replace(/^(hola( a todos| chicos| gente)?[,.! ]+)/i, "")
+      .replace(/^((bueno|entonces|y|así que)[, ]+)+/i, "")
+      .replace(/^(en (este|el) video[, ]*)/i, "")
+      .replace(/^(hoy[, ]+)?(les |te |os )?(vamos a|voy a|vas a)\s+(aprender a |aprender |ver |enseñar a |enseñar |mostrar )?/i, "")
+      .trim();
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  };
+  return [...new Set(text.split(/(?<=[.!?…])\s+/).map((s, i) => ({ t: clean(s), score: (clue.test(s) ? 3 : 0) - i * 0.05 }))
+    .filter(s => s.t.length >= 12 && s.t.length <= 70).sort((a, b) => b.score - a.score).map(s => s.t))].slice(0, 3);
+}
+let heard = [], hearFile = null, autoTitle = "";
+function resetHear() {
+  heard = []; hearFile = null;
+  $("miniHear").hidden = true; $("miniHeard").hidden = true; $("miniHearMsg").textContent = ""; $("miniText").value = ""; $("miniIdeas").replaceChildren();
+  $("miniListen").disabled = false;
+}
+const useTitle = t => { $("miniTitle").value = t; if (shots.length) $("miniTitle").onchange(); };
+async function listen(file) {
+  const mine = job; hearFile = file;
+  const alive = () => mine === job, status = t => { if (alive()) $("miniHearMsg").textContent = t; };
+  $("miniHear").hidden = false; $("miniHeard").hidden = true; $("miniListen").disabled = true;
+  status("Preparando…");
+  try {
+    const r = await transcribe(file, $("miniLang").value, status, alive, $("miniQuality").value);
+    if (!r || !alive()) return;
+    heard = r.lines;
+    const text = heard.map(l => l.text).join(" ");
+    if (!text) { status("No escuché palabras en este archivo."); return; }
+    $("miniText").value = text; $("miniHeard").hidden = false;
+    const ideas = titleIdeas(text);
+    $("miniIdeas").replaceChildren(...(ideas.length ? [Object.assign(document.createElement("p"), { textContent: "Títulos según lo que se dice (tocá uno):" })] : []), ...ideas.map(t => {
+      const b = Object.assign(document.createElement("button"), { textContent: t });
+      b.style.margin = "0 6px 6px 0"; b.onclick = () => useTitle(t); return b;
+    }));
+    // si el título sigue siendo el del nombre del archivo, se reemplaza por lo escuchado
+    if (ideas[0] && $("miniTitle").value === autoTitle) useTitle(ideas[0]);
+    status("Listo, escuché el audio." + (r.cut ? " Solo los primeros " + MAX_MINUTES + " minutos." : ""));
+  } catch (e) { status("Error: " + e.message); }
+  finally { if (alive()) $("miniListen").disabled = false; }
+}
+add("Audio", "Transcribir audio o video", "Pasa lo que se dice a texto o subtítulos", "mp3 wav m4a ogg flac mp4 webm mov m4v".split(" ").join(" "), async ([f], o) => {
+  const r = await transcribe(f, { "Español": "spanish", "Inglés": "english", "Portugués": "portuguese" }[o.lang], t => { $("genMsg").textContent = t; });
+  if (!r.lines.length) throw new Error("no escuché palabras en este archivo.");
+  const srt = o.out.startsWith("Subtítulos");
+  return outBlob(base(f.name) + (srt ? ".srt" : ".txt"), srt ? toSrt(r.lines) : r.lines.map(l => l.text).join("\n"), "text/plain", "puede tener errores: revisalo");
+}, { fields: [["lang", "Idioma del audio", ["Español", "Inglés", "Portugués"], "Español"], ["out", "Salida", ["Texto (TXT)", "Subtítulos (SRT)"], "Texto (TXT)"]] });
+
+// ---------- utilidades de miniaturas ----------
+const aiTag = null;
+function initMini() {
+  $("miniFile").onchange = async () => {
+    const f = $("miniFile").files[0], mine = ++job;
+    drawnIdea = ""; resetHear();
+    $("miniWork").hidden = true; shots = [];
+    if (!f) return;
+    const status = t => { if (mine === job) $("miniMsg").textContent = t; };
+    status("Leyendo el archivo…");
+    try {
+      const r = await readSource(f, status);
+      if (mine !== job) return;
+      shots = r.list;
+      $("miniTitle").value = r.title.slice(0, 80);
+      $("miniWork").hidden = false;
+      autoTitle = $("miniTitle").value;
+      makeDesigns(); status(r.note);
+      if (/\.(mp4|webm|mov|m4v|mp3|wav|m4a|ogg|flac)$/i.test(f.name)) listen(f);
+    } catch (e) { status("Error: " + e.message); }
+  };
+  ["miniTitle", "miniType", "miniNum", "miniPos", "miniAlign", "miniColor", "miniTag", "miniArrow"].forEach(id => $(id).oninput = paintMini);
+  $("miniStyle").oninput = () => { $("miniColor").value = STYLES[$("miniStyle").value].color; paintMini(); };
+  $("miniColor").value = STYLES[$("miniStyle").value].color;
+  $("miniPos").onchange = () => { target = { x: 960, y: $("miniPos").value === "Arriba" ? 530 : 190 }; paintMini(); };
+  $("miniDraw").onclick = drawFromIdea;
+  $("miniListen").onclick = () => hearFile && listen(hearFile);
+  $("miniTxt").onclick = () => save("transcripcion.txt", new Blob([$("miniText").value], { type: "text/plain" })).catch(() => { $("miniHearMsg").textContent = "No se completó la descarga."; });
+  $("miniIdea").onkeydown = e => { if (e.key === "Enter") drawFromIdea(); };
+  // si las imágenes son dibujadas, "otros diseños" dibuja escenas nuevas
+  $("miniMore").onclick = () => { if (drawnIdea) shots = shots.map(() => ({ img: drawScene(drawnIdea), drawn: true })); makeDesigns(); };
+  // al terminar de escribir el título, se actualizan los diseños
+  $("miniTitle").onchange = () => { const keep = picked; drawDesigns(); applyDesign(keep); markDesign(); };
+  $("miniCanvas").onclick = e => {
+    const r = $("miniCanvas").getBoundingClientRect();
+    target = { x: (e.clientX - r.left) * 1280 / r.width, y: (e.clientY - r.top) * 720 / r.height };
+    if ($("miniType").value !== "Lupa") $("miniArrow").checked = true;
+    paintMini();
+  };
+  $("miniSave").onclick = async () => {
+    try { await save("miniatura.jpg", await toBlob($("miniCanvas"), "image/jpeg", 0.9)); }
+    catch { $("miniMsg").textContent = "No se completó la descarga."; }
+  };
+}
+initMini();
+
+// ---------- Video ----------
+const VIDEO = "mp4 webm mov m4v mkv";
+const progress = t => { $("genMsg").textContent = t; };
+const maxSize = (f, mb) => { if (f.size > mb * 1024 * 1024) throw new Error("el archivo puede pesar hasta " + mb + " MB."); };
+async function openVideo(f) {
+  const v = document.createElement("video"), url = URL.createObjectURL(f);
+  v.preload = "auto"; v.playsInline = true;
+  await new Promise((ok, no) => {
+    const fail = () => videoProblem(f, v).then(e => { URL.revokeObjectURL(url); no(e); });
+    const timer = setTimeout(fail, 30000);
+    v.onloadeddata = () => { clearTimeout(timer); ok(); };
+    v.onerror = () => { clearTimeout(timer); fail(); };
+    v.src = url;
+  });
+  if (!v.videoWidth) { URL.revokeObjectURL(url); throw new Error("no pude leer la imagen de ese video (depende del códec)."); }
+  return { v, close: () => { v.pause(); URL.revokeObjectURL(url); } };
+}
+const MIMES = {
+  MP4: ["video/mp4;codecs=avc1.4d002a,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4;codecs=avc1.4d002a,opus"],
+  WebM: ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"],
+};
+function pickMime(kind) {
+  const m = window.MediaRecorder && MIMES[kind].find(t => MediaRecorder.isTypeSupported(t));
+  if (!m) throw new Error("tu navegador no puede grabar en " + kind + ". Probá con un Chrome actualizado o elegí otro formato.");
+  return m;
+}
+// Vuelve a codificar reproduciendo el video: tarda lo mismo que dura
+async function recode(f, kind, { vbps, abps = 128000, width = 1920, shrink = false } = {}) {
+  maxSize(f, 250);
+  const mime = pickMime(kind), ctx = new AudioContext();
+  let video, timer;
+  try {
+    video = await openVideo(f);
+    const v = video.v, k = Math.min(1, width / v.videoWidth);
+    const c = document.createElement("canvas");
+    c.width = Math.round(v.videoWidth * k / 2) * 2; c.height = Math.round(v.videoHeight * k / 2) * 2;
+    // al comprimir no se supera el 70 % del bitrate original
+    if (shrink && Number.isFinite(v.duration)) vbps = Math.max(100000, Math.min(vbps, f.size * 8 / v.duration * 0.7));
+    const g = c.getContext("2d"), dest = ctx.createMediaStreamDestination();
+    ctx.createMediaElementSource(v).connect(dest);
+    await ctx.resume();
+    g.drawImage(v, 0, 0, c.width, c.height);
+    const stream = new MediaStream([...c.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: Math.round(vbps || c.width * c.height * 30 * 0.12), audioBitsPerSecond: abps });
+    const chunks = [];
+    rec.ondataavailable = e => chunks.push(e.data);
+    const stopped = new Promise(ok => rec.onstop = ok);
+    const ended = new Promise((ok, no) => { v.onended = ok; v.onerror = () => no(new Error("se cortó la lectura del video.")); rec.onerror = () => no(new Error("falló la grabación.")); });
+    rec.start(1000);
+    timer = setInterval(() => {
+      g.drawImage(v, 0, 0, c.width, c.height);
+      progress("Procesando " + Math.floor(v.currentTime) + " s" + (Number.isFinite(v.duration) ? " de " + Math.ceil(v.duration) + " s" : "") + ". No cambies de pestaña.");
+    }, 1000 / 30);
+    await v.play().catch(() => { throw new Error("el navegador no dejó reproducir el video. Tocá Procesar otra vez."); });
+    await ended;
+    rec.stop(); await stopped;
+    progress("");
+    const ext = kind === "MP4" ? ".mp4" : ".webm", blob = new Blob(chunks, { type: mime.split(";")[0] });
+    if (shrink && blob.size >= f.size) throw new Error("no pude achicarlo: el original ya está muy comprimido.");
+    return outBlob(base(f.name) + "-nuevo" + ext, blob, "", kb(f.size) + " → " + kb(blob.size));
+  } finally { clearInterval(timer); video?.close(); ctx.close(); }
+}
+const SLOW = " Tarda lo mismo que dura el video.";
+add("Video", "Comprimir video", "Bajar el peso." + SLOW, VIDEO, ([f], o) => {
+  const [vbps, width] = { "Mejor calidad": [4e6, 1920], "Equilibrado": [1.8e6, 1280], "Máxima compresión": [7e5, 854] }[o.mode];
+  return recode(f, o.kind, { vbps, width, abps: 96000, shrink: true });
+}, { fields: [["mode", "Modo", ["Mejor calidad", "Equilibrado", "Máxima compresión"], "Equilibrado"], ["kind", "Formato", ["MP4", "WebM"], "MP4"]] });
+add("Video", "Convertir video", "Pasar a MP4 o WebM." + SLOW, VIDEO, ([f], o) => recode(f, o.kind), { fields: [["kind", "Formato", ["MP4", "WebM"], "MP4"]] });
+for (const from of ["MKV", "MOV", "WEBM"])
+  add("Video", from + " a MP4", "Convertir " + from + " a MP4." + SLOW, from.toLowerCase(), ([f]) => recode(f, "MP4"));
+add("Video", "Reducir video a X MB", "Apuntar a un peso máximo." + SLOW, VIDEO, async ([f], o) => {
+  const mb = num(o.mb, 20);
+  const probe = await openVideo(f), dur = probe.v.duration;
+  probe.close();
+  if (!Number.isFinite(dur) || !dur) throw new Error("no pude saber cuánto dura el video.");
+  const vbps = mb * 8e6 * 0.88 / dur - 96000;
+  if (!(vbps >= 100000)) throw new Error("ese peso es demasiado bajo para un video de " + Math.ceil(dur) + " s.");
+  const r = await recode(f, o.kind, { vbps: Math.min(vbps, 8e6), abps: 96000, width: vbps < 5e5 ? 640 : vbps < 1.2e6 ? 854 : 1920 });
+  if (r.blob.size > mb * 1e6) r.note += ", quedó por encima del objetivo";
+  return r;
+}, { fields: [["mb", "Peso máximo (MB)", "number", "20"], ["kind", "Formato", ["MP4", "WebM"], "MP4"]] });
+
+function toMp3(buf, kbps) {
+  const lame = need("lamejs", "MP3"), ch = Math.min(2, buf.numberOfChannels);
+  const rate = [32000, 44100, 48000].includes(buf.sampleRate) ? buf.sampleRate : 44100;
+  const enc = new lame.Mp3Encoder(ch, rate, kbps), parts = [];
+  const pcm = c => Int16Array.from(buf.getChannelData(c), x => Math.max(-1, Math.min(1, x)) * 32767);
+  const l = pcm(0), r = ch === 2 ? pcm(1) : null;
+  for (let i = 0; i < l.length; i += 1152) {
+    const out = r ? enc.encodeBuffer(l.subarray(i, i + 1152), r.subarray(i, i + 1152)) : enc.encodeBuffer(l.subarray(i, i + 1152));
+    if (out.length) parts.push(new Uint8Array(out));
+  }
+  parts.push(new Uint8Array(enc.flush()));
+  return new Blob(parts, { type: "audio/mpeg" });
+}
+async function videoAudio(f, format, kbps = 192) {
+  maxSize(f, 150);
+  const ctx = new AudioContext({ sampleRate: 44100 });
+  try {
+    progress("Leyendo el audio…");
+    const buf = await ctx.decodeAudioData(await f.arrayBuffer()).catch(() => { throw new Error("no encontré un audio que tu navegador pueda leer."); });
+    await new Promise(ok => setTimeout(ok, 30));
+    const blob = format === "MP3" ? toMp3(buf, kbps) : toWav(buf, 0, buf.duration);
+    progress("");
+    return outBlob(base(f.name) + "." + format.toLowerCase(), blob, "", kb(blob.size));
+  } finally { ctx.close(); }
+}
+const KBPS = ["kbps", "Calidad (kbps)", ["128", "192", "320"], "192"];
+add("Video", "MP4 a MP3", "Sacar el audio como MP3", "mp4 m4v", ([f], o) => videoAudio(f, "MP3", +o.kbps), { fields: [KBPS] });
+add("Video", "MP4 a WAV", "Sacar el audio como WAV", "mp4 m4v", ([f]) => videoAudio(f, "WAV"));
+add("Video", "Extraer audio de video", "En MP3 o WAV", VIDEO, ([f], o) => videoAudio(f, o.format, +o.kbps), { fields: [["format", "Formato", ["MP3", "WAV"], "MP3"], KBPS] });
+add("Video", "MP4 a GIF", "Un tramo del video como GIF animado", VIDEO, async ([f], o) => {
+  maxSize(f, 250);
+  const { GIFEncoder, quantize, applyPalette } = await import("https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js").catch(() => { throw new Error("no se pudo cargar la biblioteca de GIF. Revisá la conexión."); });
+  const video = await openVideo(f);
+  try {
+    const v = video.v, dur = Number.isFinite(v.duration) ? v.duration : 0;
+    const from = Math.max(0, num(o.from, 0)), len = Math.min(15, Math.max(0.2, num(o.len, 5)), dur - from);
+    if (!(len > 0)) throw new Error("el comienzo está fuera del video.");
+    const k = Math.min(1, Number(o.width) / v.videoWidth), c = document.createElement("canvas");
+    c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    const g = c.getContext("2d", { willReadFrequently: true }), gif = GIFEncoder(), total = Math.max(1, Math.round(len * 10));
+    for (let i = 0; i < total; i++) {
+      const t = from + i / 10;
+      if (Math.abs(v.currentTime - t) > 0.001) {
+        await new Promise((ok, no) => { const timer = setTimeout(() => no(new Error("no pude avanzar por el video.")), 10000); v.onseeked = () => { clearTimeout(timer); ok(); }; v.currentTime = t; });
+      }
+      g.drawImage(v, 0, 0, c.width, c.height);
+      const px = g.getImageData(0, 0, c.width, c.height).data, palette = quantize(px, 256);
+      gif.writeFrame(applyPalette(px, palette), c.width, c.height, { palette, delay: 100 });
+      progress("Creando GIF: " + (i + 1) + " de " + total);
+    }
+    gif.finish();
+    progress("");
+    const blob = new Blob([gif.bytes()], { type: "image/gif" });
+    return outBlob(base(f.name) + ".gif", blob, "", kb(blob.size));
+  } finally { video.close(); }
+}, { fields: [["from", "Desde (segundo)", "number", "0"], ["len", "Duración (máx. 15 s)", "number", "5"], ["width", "Ancho (px)", ["320", "480", "640"], "480"]] });
+
+// ---------- Ebooks ----------
+const xml = s => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function makeEpub(title, chapters) {
+  const z = need("fflate", "ZIP"), u = z.strToU8;
+  const page = (t, body) => u('<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>' + xml(t) + "</title></head><body>" + body + "</body></html>");
+  const files = {
+    mimetype: [u("application/epub+zip"), { level: 0 }],
+    "META-INF/container.xml": u('<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'),
+    "book.opf": u('<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:uuid:' + crypto.randomUUID() + "</dc:identifier><dc:title>" + xml(title) + '</dc:title><dc:language>es</dc:language><meta property="dcterms:modified">' + new Date().toISOString().slice(0, 19) + 'Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>' + chapters.map((c, i) => '<item id="c' + i + '" href="c' + i + '.xhtml" media-type="application/xhtml+xml"/>').join("") + "</manifest><spine>" + chapters.map((c, i) => '<itemref idref="c' + i + '"/>').join("") + "</spine></package>"),
+    "nav.xhtml": page(title, '<nav epub:type="toc"><ol>' + chapters.map((c, i) => '<li><a href="c' + i + '.xhtml">Página ' + (i + 1) + "</a></li>").join("") + "</ol></nav>"),
+  };
+  chapters.forEach((text, i) => files["c" + i + ".xhtml"] = page("Página " + (i + 1), text.split("\n").filter(l => l.trim()).map(l => "<p>" + xml(l) + "</p>").join("") || "<p></p>"));
+  return outBlob(title + ".epub", z.zipSync(files), "application/epub+zip", chapters.length + " secciones");
+}
+add("Ebooks", "PDF a EPUB", "Pasa el texto (sin imágenes ni diseño)", "pdf", async ([f]) => {
+  const pdf = await openPdfJs(f), chapters = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const content = await (await pdf.getPage(i)).getTextContent();
+    chapters.push(content.items.map(t => (t.str || "") + (t.hasEOL ? "\n" : "")).join(""));
+  }
+  if (!chapters.join("").trim()) throw new Error("no encontré texto; puede ser un escaneo.");
+  return makeEpub(base(f.name), chapters);
+});
+add("Ebooks", "EPUB a PDF", "Pasa el texto (sin imágenes ni diseño ni DRM)", "epub", async ([f]) => {
+  maxSize(f, 50);
+  const z = need("fflate", "ZIP"), files = z.unzipSync(await bytesOf(f));
+  const read = path => { if (!files[path]) throw new Error("el EPUB está incompleto o protegido."); return z.strFromU8(files[path]); };
+  const parse = (s, type = "application/xml") => new DOMParser().parseFromString(s, type);
+  const opfPath = parse(read("META-INF/container.xml")).getElementsByTagName("rootfile")[0]?.getAttribute("full-path");
+  const opf = parse(read(opfPath)), items = [...opf.getElementsByTagName("item")];
+  const texts = [...opf.getElementsByTagName("itemref")].map(ref => {
+    const href = items.find(i => i.getAttribute("id") === ref.getAttribute("idref"))?.getAttribute("href");
+    const path = decodeURIComponent(new URL(href, "http://x/" + opfPath).pathname.slice(1));
+    const doc = parse(read(path), "text/html");
+    const blocks = [...doc.body.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,blockquote,pre")].filter(e => !e.querySelector("p,li"));
+    return (blocks.length ? blocks.map(e => e.textContent) : [doc.body.textContent]).map(t => t.replace(/\s+/g, " ").trim()).filter(Boolean);
+  });
+  const lib = need("PDFLib", "PDF"), doc = await lib.PDFDocument.create(), font = await doc.embedFont(lib.StandardFonts.TimesRoman);
+  const known = new Set(font.getCharacterSet()), safe = s => [...s].map(c => known.has(c.codePointAt(0)) ? c : "?").join("");
+  let page, y;
+  const line = t => { if (!page || y < 50) { page = doc.addPage([420, 595]); y = 545; } page.drawText(t, { x: 40, y, size: 11, font }); y -= 15; };
+  for (const chapter of texts) {
+    page = null;
+    for (const par of chapter) {
+      let cur = "";
+      for (let w of safe(par).split(" ")) {
+        const next = cur ? cur + " " + w : w;
+        if (font.widthOfTextAtSize(next, 11) <= 340) { cur = next; continue; }
+        if (cur) line(cur);
+        while (font.widthOfTextAtSize(w, 11) > 340) { line(w.slice(0, 40)); w = w.slice(40); }
+        cur = w;
+      }
+      if (cur) line(cur);
+      y -= 6;
+    }
+  }
+  if (!doc.getPageCount()) throw new Error("no encontré texto en el EPUB.");
+  return savePdf(doc, base(f.name) + ".pdf");
+});
+
+// ---------- Fuentes ----------
+const pad4 = n => (n + 3) & ~3;
+function fontToWoff(data) {
+  const z = need("fflate", "ZIP"), v = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  if (![0x00010000, 0x4f54544f, 0x74727565].includes(v.getUint32(0))) throw new Error("no parece una fuente TTF u OTF.");
+  const n = v.getUint16(4);
+  const tables = Array.from({ length: n }, (_, i) => {
+    const o = 12 + i * 16, off = v.getUint32(o + 8), len = v.getUint32(o + 12), raw = data.subarray(off, off + len), small = z.zlibSync(raw, { level: 9 });
+    return { tag: v.getUint32(o), sum: v.getUint32(o + 4), len, body: small.length < len ? small : raw };
+  });
+  const total = 44 + n * 20 + tables.reduce((s, t) => s + pad4(t.body.length), 0);
+  const out = new Uint8Array(total), w = new DataView(out.buffer);
+  w.setUint32(0, 0x774f4646); w.setUint32(4, v.getUint32(0)); w.setUint32(8, total); w.setUint16(12, n);
+  w.setUint32(16, 12 + n * 16 + tables.reduce((s, t) => s + pad4(t.len), 0)); w.setUint16(20, 1);
+  let at = 44 + n * 20;
+  tables.forEach((t, i) => {
+    [t.tag, at, t.body.length, t.len, t.sum].forEach((x, k) => w.setUint32(44 + i * 20 + k * 4, x));
+    out.set(t.body, at); at += pad4(t.body.length);
+  });
+  return out;
+}
+function woffToFont(data) {
+  const z = need("fflate", "ZIP"), v = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  if (v.getUint32(0) !== 0x774f4646) throw new Error("no parece una fuente WOFF (WOFF2 no está incluido).");
+  const flavor = v.getUint32(4), n = v.getUint16(12);
+  const tables = Array.from({ length: n }, (_, i) => {
+    const [tag, off, comp, len, sum] = [0, 4, 8, 12, 16].map(k => v.getUint32(44 + i * 20 + k));
+    if (len > 30e6) throw new Error("la fuente es demasiado grande.");
+    const raw = data.subarray(off, off + comp);
+    return { tag, len, sum, body: comp < len ? z.unzlibSync(raw) : raw };
+  });
+  const out = new Uint8Array(12 + n * 16 + tables.reduce((s, t) => s + pad4(t.len), 0)), w = new DataView(out.buffer);
+  const log = Math.floor(Math.log2(n)), range = 16 * 2 ** log;
+  w.setUint32(0, flavor); w.setUint16(4, n); w.setUint16(6, range); w.setUint16(8, log); w.setUint16(10, n * 16 - range);
+  let at = 12 + n * 16;
+  tables.forEach((t, i) => {
+    [t.tag, t.sum, at, t.len].forEach((x, k) => w.setUint32(12 + i * 16 + k * 4, x));
+    out.set(t.body, at); at += pad4(t.len);
+  });
+  return { out, ext: flavor === 0x4f54544f ? ".otf" : ".ttf" };
+}
+add("Fuentes", "TTF a WOFF", "Empaquetar una fuente TTF u OTF para la web", "ttf otf", async ([f]) => { maxSize(f, 30); return outBlob(base(f.name) + ".woff", fontToWoff(await bytesOf(f)), "font/woff"); });
+add("Fuentes", "WOFF a TTF", "Recuperar la fuente TTF u OTF", "woff", async ([f]) => { maxSize(f, 30); const r = woffToFont(await bytesOf(f)); return outBlob(base(f.name) + r.ext, r.out, "font/ttf"); });
+
+let current = null;
+function buildForm(t) {
+  current = t;
+  $("genTitle").textContent = t.name;
+  $("genDesc").textContent = t.desc;
+  $("genMsg").textContent = "";
+  const form = $("genForm");
+  form.textContent = "";
+  const field = (text, el) => { const l = document.createElement("label"); l.append(text, document.createElement("br"), el); form.appendChild(l); };
+  if (!t.noFile) {
+    const i = document.createElement("input");
+    i.type = "file"; i.id = "genFiles"; i.multiple = !!t.multi;
+    if (!t.ext.includes("*")) i.accept = t.ext.map(e => "." + e).join(",");
+    field(t.multi ? "Elegí los archivos" : "Elegí un archivo", i);
+  }
+  t.fields.forEach(([id, label, type, value]) => {
+    let el;
+    if (Array.isArray(type)) { el = document.createElement("select"); type.forEach(v => el.add(new Option(v, v))); }
+    else { el = document.createElement("input"); el.type = type; if (type === "number") el.step = "any"; el.className = "field"; }
+    el.id = "f-" + id;
+    if (value !== undefined) el.value = value;
+    field(label, el);
+  });
+}
+run("genGo", "genMsg", async out => {
+  const t = current;
+  const files = t.noFile ? [] : [...$("genFiles").files];
+  if (!t.noFile && !files.length) throw new Error("elegí un archivo.");
+  const opts = Object.fromEntries(t.fields.map(([id]) => [id, $("f-" + id).value]));
+  const results = [await t.run(files, opts)].flat();
+  if (t !== current) return;
+  results.forEach(r => offer(out, r.name, r.blob, r.note));
+  if (!results.length) alertIn(out, "No había archivos.");
+});
+
+const SECTIONS = [...new Set(TOOLS.map(t => t.section))];
+const SINGLE = ["cut", "audio", "sub", "data", "mini"];
+
+function show(section) {
+  SECTIONS.forEach(s => $(s).hidden = s !== section);
+  $("home").hidden = !!section;
+  $("back").hidden = !section;
+  window.scrollTo(0, 0);
+}
+async function openTool(t, files) {
+  closePal();
+  // restablece las opciones antes de aplicar las de la herramienta
+  $("imgType").value = "image/jpeg"; $("imgQ").value = 80; $("imgW").value = ""; $("cutRot").value = "0";
+  if (t.prep) t.prep();
+  if (t.run) buildForm(t);
+  show(t.section);
+  if (!files) return;
+  if (t.input) {
+    const dt = new DataTransfer();
+    files.forEach(f => dt.items.add(f));
+    $(t.input).files = dt.files;
+    $(t.input).dispatchEvent(new Event("change"));
+  } else $("dataIn").value = await files[0].text();
+}
+function card(t, files) {
+  const b = document.createElement("button");
+  b.className = "tool";
+  const n = document.createElement("strong"), d = document.createElement("small");
+  n.textContent = t.name; d.textContent = t.desc;
+  b.append(n, d);
+  b.onclick = () => openTool(t, files);
+  return b;
+}
+function showCategory(cat) {
+  [...$("cats").children].forEach(b => b.setAttribute("aria-selected", b.dataset.cat === cat));
+  $("cards").replaceChildren(...TOOLS.filter(t => t.cat === cat).map(t => card(t)));
+}
+[...new Set(TOOLS.map(t => t.cat))].forEach(cat => {
+  const b = document.createElement("button");
+  b.dataset.cat = cat;
+  b.textContent = cat + " (" + TOOLS.filter(t => t.cat === cat).length + ")";
+  b.onclick = () => showCategory(cat);
+  $("cats").appendChild(b);
+});
+showCategory("Imágenes");
+$("back").onclick = () => show(null);
+
+function suggest(list) {
+  const files = [...list];
+  if (!files.length) return;
+  const exts = files.map(f => f.name.split(".").pop().toLowerCase());
+  const found = TOOLS.filter(t => t.input !== null || t.section === "data")
+    .filter(t => exts.every(e => t.ext.includes(e) || t.ext.includes("*")) && (files.length === 1 || (t.run ? t.multi : !SINGLE.includes(t.section))));
+  $("dropMsg").textContent = found.length ? files.map(f => f.name).join(", ") : "Todavía no tengo una herramienta para esa selección.";
+  $("suggest").replaceChildren(...found.map(t => card(t, files)));
+}
+$("pick").onclick = () => $("anyFiles").click();
+$("anyFiles").onchange = e => suggest(e.target.files);
+// evita que el navegador abra el archivo si se suelta fuera de la zona
+["dragover", "drop"].forEach(n => window.addEventListener(n, e => e.preventDefault()));
+$("drop").ondragover = () => $("drop").classList.add("over");
+$("drop").ondragleave = () => $("drop").classList.remove("over");
+$("drop").ondrop = e => { $("drop").classList.remove("over"); suggest(e.dataTransfer.files); };
+
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let hits = [], sel = 0;
+function search() {
+  const words = plain($("q").value).split(/\s+/).filter(Boolean);
+  hits = TOOLS.filter(t => {
+    const hay = plain([t.cat, t.name, t.desc, ...t.ext].join(" "));
+    return words.every(w => hay.includes(w));
+  });
+  sel = 0;
+  $("results").replaceChildren(...hits.map(t => card(t)));
+  if (!hits.length) $("results").textContent = "No encontré ninguna herramienta.";
+  mark();
+}
+function mark() {
+  [...$("results").children].forEach((b, i) => b.classList.toggle("sel", i === sel));
+  $("results").children[sel]?.scrollIntoView({ block: "nearest" });
+}
+function openPal() { $("pal").hidden = false; $("q").value = ""; search(); $("q").focus(); }
+function closePal() { $("pal").hidden = true; }
+$("openSearch").onclick = openPal;
+$("q").oninput = search;
+$("pal").onclick = e => { if (e.target === $("pal")) closePal(); };
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPal(); return; }
+  if ($("pal").hidden) return;
+  if (e.key === "Escape") closePal();
+  else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && hits.length) {
+    e.preventDefault();
+    sel = (sel + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+    mark();
+  } else if (e.key === "Enter" && e.target === $("q") && hits[sel]) { e.preventDefault(); openTool(hits[sel]); }
+});
+</script>
+</body>
+</html>
