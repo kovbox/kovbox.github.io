@@ -55,5 +55,20 @@ function showDoc() {
 addEventListener("hashchange", showDoc);
 showDoc();
 </script>
+<style>
+html.navidad body{background:#12392a}
+html.navidad #docView{background:#12392a!important}
+html.navidad #docView>div:first-child{background:#a51d27!important;border-bottom:5px dotted #ffd23f}
+html.navidad #docView>div:first-child button{color:#7a141b!important}
+html.navidad #docView>div:nth-child(2){border-top:10px solid #2f7d4a}
+html.navidad #docView>div:first-child strong::before{content:"🎄 "}
+</style>
+<script>
+(() => {
+  const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+  if (!(mes === 11 || (mes === 10 && dia >= 20) || (mes === 0 && dia <= 6))) return;
+  document.documentElement.classList.add("navidad");
+})();
+</script>
 </body>
 </html>

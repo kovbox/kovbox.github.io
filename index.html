@@ -2079,5 +2079,128 @@ function showDoc() {
 addEventListener("hashchange", showDoc);
 showDoc();
 </script>
+<style>
+/* tema de Navidad: se activa solo del 20/11 al 6/1 */
+html.navidad{--bg:#f3f6f1;--card:#fffdf9;--ink:#1d2a21;--mute:#556357;--line:#cfdccd;--acc:#b3202a;--on:#fff}
+@media (prefers-color-scheme:dark){html.navidad{--bg:#0e1b16;--card:#16281f;--ink:#eef4ee;--mute:#a7bbac;--line:#2c4637;--acc:#e5484d;--on:#fff}}
+html.navidad main{position:relative;padding-top:56px}
+html.navidad h1{color:var(--acc)}
+html.navidad section,html.navidad #drop{border-top:4px solid #2f7d4a}
+html.navidad .tool{border-left-color:#2f7d4a}
+#luces{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;height:30px;border-top:2px solid #2f7d4a;pointer-events:none}
+#luces i{width:11px;height:17px;margin-top:3px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:titila 1.6s ease-in-out infinite alternate}
+@keyframes titila{to{opacity:.35;box-shadow:none}}
+#saludo{display:inline-block;margin:0 0 12px;padding:5px 14px;border-radius:99px;background:#2f7d4a;color:#fff;font-weight:600}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:900}
+#nieveBtn{position:fixed;right:14px;bottom:14px;z-index:901;border-radius:99px;box-shadow:0 2px 8px #0004}
+@media (prefers-reduced-motion:reduce){#luces i{animation:none}}
+</style>
+<script>
+(() => {
+  const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+  if (!(mes === 11 || (mes === 10 && dia >= 20) || (mes === 0 && dia <= 6))) return;
+  document.documentElement.classList.add("navidad");
+  const el = (tag, id) => { const e = document.createElement(tag); if (id) e.id = id; return e; };
+  const luces = el("div", "luces"); luces.setAttribute("aria-hidden", "true");
+  ["#ff4d4d", "#ffd23f", "#3ddc84", "#4db8ff"].concat(["#ff4d4d", "#ffd23f", "#3ddc84", "#4db8ff"], ["#ff4d4d", "#ffd23f", "#3ddc84", "#4db8ff"]).forEach((c, i) => {
+    const b = el("i"); b.style.setProperty("--c", c); b.style.animationDelay = (i % 4) * 0.35 + "s"; luces.append(b);
+  });
+  document.querySelector("main").prepend(luces);
+  const saludo = el("div", "saludo"); saludo.textContent = "🎄 ¡Felices fiestas! 🎁";
+  document.querySelector("main h1").after(saludo);
+  // el zorro cambia el casco por un gorro navideño
+  [...document.getElementById("zorro").children].slice(-3).forEach(e => e.remove());
+  document.getElementById("zorro").insertAdjacentHTML("beforeend",
+    '<path d="M18 38 Q24 4 54 3 Q80 4 88 30 Q76 20 68 24 L80 38 Z" fill="#d1242f"/><rect x="14" y="33" width="70" height="11" rx="5.5" fill="#fff" stroke="#d9dee3"/><circle cx="87" cy="31" r="7.5" fill="#fff" stroke="#d9dee3"/>');
+  const lienzo = el("canvas", "nieve"), g = lienzo.getContext("2d"), boton = el("button", "nieveBtn");
+  lienzo.setAttribute("aria-hidden", "true");
+  document.body.append(lienzo, boton);
+  let activa = !matchMedia("(prefers-reduced-motion:reduce)").matches, cuadro = 0;
+  try { const v = localStorage.getItem("nieve"); if (v) activa = v === "si"; } catch {}
+  const copos = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: 1.2 + Math.random() * 2.8, f: Math.random() * 7 }));
+  const medir = () => { lienzo.width = innerWidth; lienzo.height = innerHeight; };
+  function nevar(t) {
+    g.clearRect(0, 0, lienzo.width, lienzo.height);
+    const oscuro = matchMedia("(prefers-color-scheme:dark)").matches;
+    g.fillStyle = oscuro ? "#ffffffcc" : "#8fb8dec0";
+    for (const c of copos) {
+      c.y += c.r * 0.00045; if (c.y > 1.02) { c.y = -0.02; c.x = Math.random(); }
+      g.beginPath(); g.arc(c.x * lienzo.width + Math.sin(t / 900 + c.f) * 12, c.y * lienzo.height, c.r, 0, 7); g.fill();
+    }
+    cuadro = requestAnimationFrame(nevar);
+  }
+  function aplicar() {
+    cancelAnimationFrame(cuadro); g.clearRect(0, 0, lienzo.width, lienzo.height);
+    boton.textContent = activa ? "❄ Quitar nieve" : "❄ Poner nieve";
+    if (activa) cuadro = requestAnimationFrame(nevar);
+  }
+  boton.onclick = () => { activa = !activa; try { localStorage.setItem("nieve", activa ? "si" : "no"); } catch {} aplicar(); };
+  addEventListener("resize", medir); medir(); aplicar();
+})();
+</script>
+<style>
+/* más Navidad: cielo nocturno, trineo, bastones, nieve acumulada y arbolitos */
+html.navidad body{background:radial-gradient(#ffffff33 1.5px,transparent 2px) 0 0/46px 46px,linear-gradient(180deg,#0b2a4a,#12392a 480px,#0f3023);min-height:100vh}
+html.navidad main{background:var(--bg);border-radius:0 0 22px 22px;box-shadow:0 8px 40px #0007;margin-bottom:150px;border:6px solid transparent;border-image:repeating-linear-gradient(45deg,#c1121f 0 14px,#fff 14px 28px) 6}
+#saludo{display:none}
+#escena{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 16px;box-shadow:0 4px 14px #0004}
+#trineo{animation:volar 11s linear infinite}
+@keyframes volar{from{transform:translate(-240px,12px)}50%{transform:translate(260px,-10px)}to{transform:translate(780px,8px)}}
+.estrella{animation:titila 1.4s ease-in-out infinite alternate}
+html.navidad #drop,html.navidad section{position:relative;margin-top:20px}
+html.navidad #drop::before,html.navidad section::before{content:"";position:absolute;left:8px;right:8px;top:-13px;height:20px;pointer-events:none;background:radial-gradient(circle at 15px 4px,#fff 13px,#0000 14px) 0 0/30px 20px repeat-x;filter:drop-shadow(0 2px 1px #0003)}
+html.navidad .tool{border-left:6px solid transparent;border-image:repeating-linear-gradient(135deg,#c1121f 0 7px,#fff 7px 14px) 0 0 0 6}
+html.navidad nav button::before{content:"🎁 "}
+html.navidad button.go::after{content:" 🎄"}
+#regalos{position:fixed;left:0;right:0;bottom:0;height:110px;width:100%;pointer-events:none;z-index:2}
+#campanas{position:fixed;left:14px;bottom:14px;z-index:901;border-radius:99px;box-shadow:0 2px 8px #0004}
+@media (prefers-reduced-motion:reduce){#trineo{animation:none;transform:translate(250px,0)}.estrella{animation:none}}
+html.navidad #campanas{left:auto;right:calc(50% + 5px)}
+html.navidad #nieveBtn{right:auto;left:calc(50% + 5px)}
+@media (max-width:820px){#regalos{display:none}html.navidad main{margin-left:8px;margin-right:8px;padding-left:12px;padding-right:12px}}
+</style>
+<script>
+(() => {
+  const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+  if (!(mes === 11 || (mes === 10 && dia >= 20) || (mes === 0 && dia <= 6))) return;
+  const anio = mes === 0 ? hoy.getFullYear() - 1 : hoy.getFullYear();
+  const faltan = Math.round((new Date(anio, 11, 25) - new Date(hoy.getFullYear(), mes, dia)) / 864e5);
+  const cartel = faltan > 1 ? "Faltan " + faltan + " días para Navidad" : faltan === 1 ? "¡Mañana es Navidad!" : faltan === 0 ? "¡Feliz Navidad!" : "¡Felices fiestas!";
+  const pino = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-5" y="0" width="10" height="14" fill="#7a4b22"/><path d="M0-80L26-42H13L36-14H20L44 4H-44L-20-14H-36L-13-42H-26Z" fill="#1f7a45"/><circle class="estrella" cx="-10" cy="-38" r="4" fill="#ff4d4d"/><circle class="estrella" cx="12" cy="-18" r="4" fill="#ffd23f" style="animation-delay:.5s"/><circle class="estrella" cx="-18" cy="-4" r="4" fill="#4db8ff" style="animation-delay:.9s"/><text x="0" y="-74" font-size="22" text-anchor="middle" fill="#ffd23f">★</text></g>`;
+  const estrellas = Array.from({ length: 26 }, (_, i) => `<circle class="estrella" cx="${(i * 97) % 600}" cy="${(i * 41) % 110 + 6}" r="${1 + i % 3 * .6}" fill="#fff" style="animation-delay:${i % 5 * .3}s"/>`).join("");
+  document.querySelector("main h1").insertAdjacentHTML("beforebegin", `<svg id="escena" viewBox="0 0 600 210" role="img" aria-label="${cartel}">
+    <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a33"/><stop offset="1" stop-color="#1d4e7a"/></linearGradient></defs>
+    <rect width="600" height="210" fill="url(#cielo)"/>${estrellas}
+    <circle cx="530" cy="42" r="25" fill="#fff3c4"/><circle cx="519" cy="35" r="23" fill="#0c2442"/>
+    <g id="trineo" font-size="30"><path d="M62 62Q110 52 190 56" stroke="#d9b36c" stroke-width="1.5" fill="none"/>
+      <g transform="translate(250 0) scale(-1 1)"><text x="0" y="66">🦌</text><text x="42" y="70">🦌</text><text x="84" y="66">🦌</text><text x="170" y="64">🎅</text><text x="168" y="80">🛷</text></g></g>
+    <path d="M0 172Q110 128 250 166T600 150V210H0Z" fill="#dcecf7"/><path d="M0 192Q170 162 330 190T600 182V210H0Z" fill="#fff"/>
+    ${pino(46, 168, .85)}${pino(112, 176, .55)}${pino(556, 160, .95)}${pino(492, 172, .55)}
+    <text x="300" y="118" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="31" fill="#fff" stroke="#8d1019" stroke-width="5" paint-order="stroke">¡Feliz Navidad!</text>
+    <text x="300" y="146" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" font-size="16" fill="#ffd23f" stroke="#071a33" stroke-width="4" paint-order="stroke">${cartel === "¡Feliz Navidad!" ? "🎄 🎁 🎄" : cartel}</text></svg>`);
+  const regalo = (x, a, h, c, cinta) => `<g transform="translate(${x} ${100 - h})"><rect width="${a}" height="${h}" rx="3" fill="${c}"/><rect x="${a / 2 - 4}" width="8" height="${h}" fill="${cinta}"/><rect y="-7" x="-3" width="${a + 6}" height="11" rx="3" fill="${c}"/><path d="M${a / 2}-7q-18-20-4-17t4 17q0-14 12-17t-12 17" fill="${cinta}"/></g>`;
+  const fila = (lado) => `<svg x="${lado}" overflow="visible" width="1" height="110">${lado === "0%" ? regalo(70, 38, 34, "#c1121f", "#ffd23f") + regalo(116, 28, 24, "#2f7d4a", "#fff") + '<text x="6" y="98" font-size="56">⛄</text>' : regalo(-76, 40, 36, "#1d5fa8", "#fff") + regalo(-120, 30, 26, "#c1121f", "#fff") + '<text x="-34" y="98" font-size="30">🔔</text>'}</svg>`;
+  document.body.insertAdjacentHTML("beforeend", `<svg id="regalos" aria-hidden="true"><rect y="98" width="100%" height="12" fill="#fff"/><g class="izq">${fila("0%")}</g>${fila("100%")}</svg><button id="campanas">🔔 Cascabeles</button>`);
+  document.getElementById("campanas").style.bottom = "18px";
+  document.getElementById("nieveBtn").style.bottom = "18px";
+  // melodía de dominio público (Jingle Bells, 1857), solo si tocás el botón
+  let audio;
+  document.getElementById("campanas").onclick = () => {
+    if (audio) { audio.close(); audio = null; return; }
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    const mio = audio, notas = [[659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,.5],[659,4]];
+    let t = mio.currentTime + .05;
+    for (const [f, d] of notas) {
+      for (const [m, v] of [[1, .16], [2.76, .04]]) {
+        const o = mio.createOscillator(), g = mio.createGain();
+        o.frequency.value = f * m; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d * .25);
+        o.connect(g).connect(mio.destination); o.start(t); o.stop(t + d * .25);
+      }
+      t += d * .22;
+    }
+    setTimeout(() => { if (audio === mio) { mio.close(); audio = null; } }, (t - mio.currentTime) * 1000 + 400);
+  };
+})();
+</script>
 </body>
 </html>
