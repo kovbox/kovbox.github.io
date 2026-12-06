@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://boxinboxweb.github.io/sitemap.xml
+Sitemap: https://borboxweb.github.io/sitemap.xml
