@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Documento</title>
+<style>body{margin:0;background:#e6e6e6}button{cursor:pointer;font:inherit}</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const need = (lib, what) => { if (!window[lib]) throw new Error("no se pudo cargar la biblioteca de " + what); return window[lib]; };
+async function save(filename, blob) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const xml = s => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function unpackText(code) {
+  let bytes = Uint8Array.from(atob(code.slice(1).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  if (code[0] === "z") bytes = need("fflate", "descompresión").inflateSync(bytes);
+  else if (code[0] !== "t") throw new Error("formato desconocido");
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+function docx(text) {
+  const z = need("fflate", "Word"), u = z.strToU8, head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const body = text.split(/\r?\n/).map(l => '<w:p><w:r><w:t xml:space="preserve">' + xml(l) + "</w:t></w:r></w:p>").join("");
+  return new Blob([z.zipSync({
+    "[Content_Types].xml": u(head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'),
+    "_rels/.rels": u(head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'),
+    "word/document.xml": u(head + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>')
+  })], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+}
+function showDoc() {
+  $("docView")?.remove(); document.body.style.overflow = "";
+    let text, bad = false;
+  try { if (!location.hash.startsWith("#doc=")) throw 0; text = unpackText(location.hash.slice(5)); } catch { bad = true; text = "No pude abrir este documento. Probá escanear el código de nuevo."; }
+  const make = (tag, css, content) => { const e = document.createElement(tag); e.style.cssText = css; if (content) e.textContent = content; return e; };
+  const view = make("div", "position:fixed;inset:0;z-index:1000;overflow:auto;background:#e6e6e6;color:#111");
+  view.id = "docView";
+  const bar = make("div", "position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#2b579a;color:#fff;font:15px system-ui,sans-serif");
+  bar.append(make("strong", "margin-right:auto", "Documento"));
+  const button = (label, fn) => { const b = make("button", "background:#fff;color:#1d3f72;border:0;border-radius:6px;padding:7px 12px", label); b.onclick = () => fn(b); bar.append(b); };
+  if (!bad) {
+    button("Descargar Word", b => save("documento.docx", docx(text)).catch(() => b.textContent = "No se pudo descargar"));
+    button("Copiar", b => navigator.clipboard.writeText(text).then(() => b.textContent = "Copiado", () => b.textContent = "No se pudo copiar"));
+  }
+    const paper = make("div", "box-sizing:border-box;width:min(794px,calc(100% - 20px));min-height:min(1123px,calc(100vh - 90px));margin:14px auto;padding:clamp(24px,8vw,90px);background:#fff;box-shadow:0 2px 12px #0003;font:12pt/1.6 Calibri,Carlito,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere", text);
+  view.append(bar, paper); document.body.append(view); document.body.style.overflow = "hidden";
+}
+addEventListener("hashchange", showDoc);
+showDoc();
+</script>
+</body>
+</html>

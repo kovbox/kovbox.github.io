@@ -647,7 +647,7 @@ add("Imágenes", "Reducir imagen a KB", "Bajar el peso hasta un límite", IMG, a
   throw new Error("no pude llegar a ese peso.");
 }, { fields: [["kb", "Peso máximo (KB)", "number", "200"]] });
 // Los enlaces van tal cual en el QR; un texto común va dentro de una dirección de Melbox que lo muestra como documento
-const QR_PAGE = "https://melboxweb.github.io/";
+const QR_PAGE = "https://melboxweb.github.io/doc.html";
 const isLink = s => /^(wifi:|mecard:|matmsg:|begin:v)/i.test(s) ||
   (!/\s/.test(s) && /^((https?|ftp):\/\/\S+|(mailto|tel|sms|smsto|geo|whatsapp):\S+|www\.\S+|\S+@\S+\.\S+|[\w-]+(\.[\w-]+)*\.[a-z]{2,}([\/?#:]\S*)?)$/i.test(s));
 function packText(text) {
