@@ -2211,7 +2211,6 @@ html.navidad #nieveBtn{right:auto;left:calc(50% + 5px)}
 #reloj b{display:block;font:800 clamp(1.5rem,7vw,2.4rem)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #reloj span{font-size:.8rem;color:#2f7d4a;font-weight:600}
 #hoyEs{display:block;margin:-2px 0 10px;font-size:.9rem;color:#ffe9a8}
-#probar{margin-top:10px;background:#ffd23f;border-color:#ffd23f;color:#3a2600;font-weight:700}
 #fiesta{position:fixed;inset:0;z-index:950;overflow:hidden;background:radial-gradient(#16335c,#050b18 75%);color:#fff;text-align:center;font-family:system-ui,sans-serif}
 #fiesta canvas{position:absolute;inset:0;width:100%;height:100%}
 #fiesta .centro{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:16px;box-sizing:border-box}
@@ -2235,7 +2234,7 @@ html.navidad #nieveBtn{right:auto;left:calc(50% + 5px)}
   let desfase = 0; // corrige un reloj del dispositivo mal puesto, usando la hora del servidor
   const ahora = () => Date.now() + desfase;
   document.getElementById("escena").insertAdjacentHTML("afterend", '<div id="cuenta"><strong id="cuentaTitulo">⏳ Cuenta regresiva para Navidad</strong><small id="hoyEs"></small><div id="reloj">' +
-    ["Días", "Horas", "Minutos", "Segundos"].map(n => "<div><b>0</b><span>" + n + "</span></div>").join("") + '</div><button id="probar">🎆 Ver cómo será la fiesta</button></div>');
+    ["Días", "Horas", "Minutos", "Segundos"].map(n => "<div><b>0</b><span>" + n + "</span></div>").join("") + '</div></div>');
   // la cuenta del cartel queda reemplazada por el reloj
   const textos = document.querySelectorAll("#escena text");
   textos[textos.length - 1].textContent = "🎄 🎁 🎄";
@@ -2248,7 +2247,6 @@ html.navidad #nieveBtn{right:auto;left:calc(50% + 5px)}
     if (s === 0 && !festejado) {
       festejado = true; clearInterval(reloj);
       document.getElementById("cuentaTitulo").textContent = "🎉 ¡Llegó la Navidad!";
-      document.getElementById("probar").textContent = "🎆 Ver la fiesta";
       festejar();
     }
   }
@@ -2321,10 +2319,7 @@ html.navidad #nieveBtn{right:auto;left:calc(50% + 5px)}
     const tecla = e => { if (e.key === "Escape") cerrar(); };
     document.getElementById("salir").onclick = cerrar;
     addEventListener("resize", medir); addEventListener("keydown", tecla); medir(); cuadro = requestAnimationFrame(pintar);
-    return () => sonido(true);
   }
-  // al tocar el botón de prueba el navegador ya permite el sonido
-  document.getElementById("probar").onclick = () => { const prender = festejar(); if (prender) prender(); };
   reloj = setInterval(contar, 250); contar();
   if (location.protocol.startsWith("http")) fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(r => {
     const servidor = Date.parse(r.headers.get("date"));
