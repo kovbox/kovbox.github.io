@@ -2202,5 +2202,135 @@ html.navidad #nieveBtn{right:auto;left:calc(50% + 5px)}
   };
 })();
 </script>
+<style>
+/* cuenta regresiva y fiesta de Navidad */
+#cuenta{margin:0 0 18px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#8d1019,#c1121f);color:#fff;text-align:center;box-shadow:0 4px 14px #0004}
+#cuenta strong{display:block;margin-bottom:8px;font:700 1.15rem Georgia,serif}
+#reloj{display:flex;justify-content:center;gap:8px}
+#reloj div{flex:1;max-width:110px;padding:8px 2px;border-radius:12px;background:#fff;color:#8d1019}
+#reloj b{display:block;font:800 clamp(1.5rem,7vw,2.4rem)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#reloj span{font-size:.8rem;color:#2f7d4a;font-weight:600}
+#hoyEs{display:block;margin:-2px 0 10px;font-size:.9rem;color:#ffe9a8}
+#probar{margin-top:10px;background:#ffd23f;border-color:#ffd23f;color:#3a2600;font-weight:700}
+#fiesta{position:fixed;inset:0;z-index:950;overflow:hidden;background:radial-gradient(#16335c,#050b18 75%);color:#fff;text-align:center;font-family:system-ui,sans-serif}
+#fiesta canvas{position:absolute;inset:0;width:100%;height:100%}
+#fiesta .centro{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:16px;box-sizing:border-box}
+#fiesta h2{margin:0;font:800 clamp(2.4rem,11vw,5.5rem)/1.05 Georgia,serif;color:#ffd23f;text-shadow:0 0 22px #ff4d4d,0 4px 0 #8d1019;animation:latir 1.2s ease-in-out infinite alternate}
+#fiesta p{margin:14px 0;color:#fff;font-size:1.15rem;min-height:3em}
+#fiesta .gente{font-size:clamp(1.8rem,8vw,3.2rem);display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#fiesta .gente i{font-style:normal;display:inline-block;animation:saltar .7s ease-in-out infinite alternate}
+#fiesta .botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+#fiesta button{background:#fff;color:#8d1019;border:0;border-radius:99px;padding:11px 20px;font-weight:700}
+@keyframes latir{to{transform:scale(1.06)}}
+@keyframes saltar{to{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){#fiesta h2,#fiesta .gente i{animation:none}}
+</style>
+<script>
+(() => {
+  const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+  if (!(mes === 11 || (mes === 10 && dia >= 20) || (mes === 0 && dia <= 6))) return;
+  if (mes === 0 || (mes === 11 && dia > 25)) return;
+  // la meta es la medianoche del 25 en hora argentina
+  const meta = new Date(hoy.getFullYear() + "-12-25T00:00:00-03:00");
+  let desfase = 0; // corrige un reloj del dispositivo mal puesto, usando la hora del servidor
+  const ahora = () => Date.now() + desfase;
+  document.getElementById("escena").insertAdjacentHTML("afterend", '<div id="cuenta"><strong id="cuentaTitulo">⏳ Cuenta regresiva para Navidad</strong><small id="hoyEs"></small><div id="reloj">' +
+    ["Días", "Horas", "Minutos", "Segundos"].map(n => "<div><b>0</b><span>" + n + "</span></div>").join("") + '</div><button id="probar">🎆 Ver cómo será la fiesta</button></div>');
+  // la cuenta del cartel queda reemplazada por el reloj
+  const textos = document.querySelectorAll("#escena text");
+  textos[textos.length - 1].textContent = "🎄 🎁 🎄";
+  const numeros = document.querySelectorAll("#reloj b");
+  let reloj = 0, festejado = false;
+  function contar() {
+    const s = Math.max(0, Math.ceil((meta - ahora()) / 1000));
+    document.getElementById("hoyEs").textContent = "Hoy es " + new Date(ahora()).toLocaleString("es-AR", { timeZone: "America/Argentina/Cordoba", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) + " (hora argentina)";
+    [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => numeros[i].textContent = String(v).padStart(2, "0"));
+    if (s === 0 && !festejado) {
+      festejado = true; clearInterval(reloj);
+      document.getElementById("cuentaTitulo").textContent = "🎉 ¡Llegó la Navidad!";
+      document.getElementById("probar").textContent = "🎆 Ver la fiesta";
+      festejar();
+    }
+  }
+
+  // ----- sonidos, todos generados en el momento -----
+  function sonidos() {
+    const Contexto = window.AudioContext || window.webkitAudioContext, a = new Contexto();
+    const salida = a.createDynamicsCompressor(); salida.connect(a.destination);
+    const ruido = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = ruido.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const azar = (x, y) => x + Math.random() * (y - x);
+    const volumen = (t, pico, sube, baja) => { const g = a.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(pico, t + sube); g.gain.exponentialRampToValueAtTime(.0001, t + sube + baja); g.connect(salida); return g; };
+    const filtro = (tipo, f, q) => { const n = a.createBiquadFilter(); n.type = tipo; n.frequency.value = f; n.Q.value = q; return n; };
+    const soplo = (t, tipo, f, q, pico, sube, baja) => { const s = a.createBufferSource(); s.buffer = ruido; s.loop = true; s.connect(filtro(tipo, f, q)).connect(volumen(t, pico, sube, baja)); s.start(t, Math.random()); s.stop(t + sube + baja + .1); };
+    const tono = (t, f, hasta, forma, pico, sube, baja, corte) => { const o = a.createOscillator(); o.type = forma; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(hasta, t + sube + baja); let n = o; if (corte) n = o.connect(filtro("bandpass", corte, 4)); n.connect(volumen(t, pico, sube, baja)); o.start(t); o.stop(t + sube + baja + .1); };
+    const silaba = (t, base) => tono(t, base * azar(.85, 1.2), base * azar(.85, 1.2), "sawtooth", azar(.025, .07), .03, azar(.08, .2), azar(350, 1500));
+    const voces = [105, 125, 150, 185, 210, 240, 275];
+    function charla(t, largo) { for (const base of voces) for (let x = t + Math.random(); x < t + largo; x += azar(.13, .32) + (Math.random() < .08 ? .7 : 0)) silaba(x, base); soplo(t, "bandpass", 700, .6, .035, .4, largo); }
+    function explosion() { const t = a.currentTime + .02; tono(t, azar(500, 800), azar(1600, 2200), "sine", .04, .35, .1); soplo(t + .45, "lowpass", azar(250, 600), 1, .8, .01, 1.1); for (let i = 0; i < 22; i++) soplo(t + .6 + Math.random() * .9, "highpass", azar(2500, 6000), 1, azar(.04, .14), .003, .04); }
+    function ovacion(t) { for (const base of voces) tono(t + azar(0, .25), base * 1.4, base * 2.1, "sawtooth", .06, .35, 1.1, azar(600, 1100)); soplo(t, "bandpass", 1800, .7, .12, .3, 1.6); for (let i = 0; i < 90; i++) soplo(t + .4 + Math.random() * 2, "bandpass", azar(900, 2600), 1.5, azar(.05, .16), .002, .035); }
+    function brindis(t) { for (const f of [2093, 2637, 3322]) tono(t + azar(0, .06), f, f * .995, "sine", .07, .004, .7); }
+    function melodia(t) { for (const [f, dur] of [[659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,.5],[659,4]]) { tono(t, f, f, "triangle", .12, .01, dur * .24); tono(t, f * 2.76, f * 2.76, "sine", .025, .005, dur * .15); t += dur * .22; } }
+    let vuelta = 0;
+    function tanda() { const t = a.currentTime + .05; charla(t, 4); if (vuelta % 3 === 0) ovacion(t + .2); if (vuelta % 3 === 1) brindis(t + 1.5); if (vuelta % 3 === 2) melodia(t + .3); vuelta++; }
+    tanda();
+    const ritmo = setInterval(tanda, 4000);
+    return { explosion, cerrar() { clearInterval(ritmo); a.close(); } };
+  }
+
+  // ----- fuegos artificiales y festejo -----
+  function festejar() {
+    if (document.getElementById("fiesta")) return;
+    document.body.insertAdjacentHTML("beforeend", '<div id="fiesta" role="dialog" aria-modal="true" aria-label="Fiesta de Navidad"><canvas aria-hidden="true"></canvas><div class="centro"><h2>¡Feliz Navidad!</h2><p id="frase" aria-live="polite"></p><div class="gente" aria-hidden="true">' +
+      ["🎅", "🤶", "👨‍👩‍👧‍👦", "🥂", "🎄", "🦌", "⛄", "🎁"].map((e, i) => '<i style="animation-delay:' + i * .12 + 's">' + e + "</i>").join("") +
+      '</div><div class="botones"><button id="sonar">🔊 Activar sonido</button><button id="salir">✕ Cerrar</button></div></div></div>');
+    const caja = document.getElementById("fiesta"), lienzo = caja.querySelector("canvas"), g = lienzo.getContext("2d");
+    const frases = ["Jo, jo, jo… 🎅", "¡Salud y felices fiestas! 🥂", "Que no falten el pan dulce y el turrón 🍞", "¡A abrir los regalos! 🎁", "Paz y alegría para vos y los tuyos ✨"];
+    let n = 0; const frase = () => document.getElementById("frase").textContent = frases[n++ % frases.length];
+    frase(); const rota = setInterval(frase, 3000);
+    const calma = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let chispas = [], son = null, anterior = 0, proximo = 0, cuadro = 0;
+    const medir = () => { lienzo.width = innerWidth; lienzo.height = innerHeight; };
+    function pintar(t) {
+      const paso = Math.min(3, (t - anterior) / 16.7 || 1); anterior = t;
+      g.clearRect(0, 0, lienzo.width, lienzo.height);
+      if (t > proximo) {
+        proximo = t + (calma ? 1800 : 350 + Math.random() * 500);
+        const x = lienzo.width * (.1 + Math.random() * .8), y = lienzo.height * (.08 + Math.random() * .45), color = Math.random() * 360, fuerza = Math.min(lienzo.width, 900) / 150;
+        for (let i = 0; i < 80; i++) { const an = Math.random() * 6.283, v = Math.sqrt(Math.random()) * fuerza; chispas.push({ x, y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, vida: 1, color: color + Math.random() * 40 }); }
+        if (son) son.explosion();
+        chispas.push({ x: Math.random() * lienzo.width, y: -20, vx: 0, vy: 1.5, vida: 3, regalo: ["🎁", "🍬", "❄️", "⭐"][n % 4] });
+      }
+      chispas = chispas.filter(c => c.vida > 0);
+      for (const c of chispas) {
+        c.x += c.vx * paso; c.y += c.vy * paso;
+        if (c.regalo) { c.vida -= .004 * paso; g.globalAlpha = 1; g.font = "30px sans-serif"; g.fillText(c.regalo, c.x, c.y); continue; }
+        c.vy += .045 * paso; c.vx *= .985; c.vy *= .985; c.vida -= .012 * paso;
+        g.globalAlpha = Math.max(0, c.vida); g.fillStyle = "hsl(" + c.color + " 100% 65%)"; g.beginPath(); g.arc(c.x, c.y, 2.6, 0, 7); g.fill();
+      }
+      g.globalAlpha = 1; cuadro = requestAnimationFrame(pintar);
+    }
+    const boton = document.getElementById("sonar");
+    function sonido(prender) {
+      if (son) { son.cerrar(); son = null; }
+      if (prender) son = sonidos();
+      boton.textContent = son ? "🔇 Silenciar" : "🔊 Activar sonido";
+    }
+    boton.onclick = () => sonido(!son);
+    function cerrar() { cancelAnimationFrame(cuadro); clearInterval(rota); sonido(false); removeEventListener("resize", medir); removeEventListener("keydown", tecla); caja.remove(); }
+    const tecla = e => { if (e.key === "Escape") cerrar(); };
+    document.getElementById("salir").onclick = cerrar;
+    addEventListener("resize", medir); addEventListener("keydown", tecla); medir(); cuadro = requestAnimationFrame(pintar);
+    return () => sonido(true);
+  }
+  // al tocar el botón de prueba el navegador ya permite el sonido
+  document.getElementById("probar").onclick = () => { const prender = festejar(); if (prender) prender(); };
+  reloj = setInterval(contar, 250); contar();
+  if (location.protocol.startsWith("http")) fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(r => {
+    const servidor = Date.parse(r.headers.get("date"));
+    if (r.ok && Math.abs(servidor - Date.now()) > 5000) { desfase = servidor - Date.now(); contar(); }
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>
